@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<!-- SBK Center Hub v29 — v29: ออกแบบเอฟเฟกต์/อนิเมชันก่อนเข้าระบบใหม่ (ห้องควบคุมกำลังบูต + เปิดเข้าสู่ Hub แบบเจาะวงกลม การ์ดไหลเข้าแบบ 3D)
+<!-- SBK Center Hub v30 — v30: เพิ่มแอป "SCI Dashboard ตรวจร้านค้า" (SCI_Dashboard) หมวด รปภ. & CCTV
+     v29 — v29: ออกแบบเอฟเฟกต์/อนิเมชันก่อนเข้าระบบใหม่ (ห้องควบคุมกำลังบูต + เปิดเข้าสู่ Hub แบบเจาะวงกลม การ์ดไหลเข้าแบบ 3D)
      v28 — v28: เมนูแอดมินบันทึกในเบราว์เซอร์เครื่องนี้ ไม่ต้องใช้ Apps Script; แอปเริ่มต้นใหม่ในเวอร์ชันหน้าเติมให้อัตโนมัติ; แก้บั๊ก v27 คำทักทาย/ประกายดาวไม่แสดง
      v27 — v27: เมนูแอดมิน ⚙️ เพิ่ม/แก้ไข/ลบ/เรียงลำดับ/ซ่อนแอป
      v26 — v26: เพิ่มแอป "HeadCount Online" (HeadCount-Online) หมวด วิเคราะห์ & รายงาน; จำนวนแอปที่หารไม่ลงตัว (17) จัดแถวสุดท้ายกึ่งกลาง และเลือกคอลัมน์ให้เห็นครบในหน้าเดียว
@@ -493,7 +494,7 @@ body.noscroll #net{top:calc(66px + env(safe-area-inset-top,0px))}
  <div class="grid" id="grid"></div>
  <div class="empty" id="empty" hidden>🔎 ไม่พบแอปในหมวดนี้<br><button id="resetF">แสดงทั้งหมด</button></div>
 </main>
-<footer>SBK Center Hub v29 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ</span><br><span class="srcinfo" id="srcInfo"></span></footer>
+<footer>SBK Center Hub v30 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ</span><br><span class="srcinfo" id="srcInfo"></span></footer>
 
 <!-- ===== v27: เมนูแอดมิน ===== -->
 <div id="adm" hidden role="dialog" aria-modal="true" aria-labelledby="admT">
@@ -570,6 +571,7 @@ const DEFAULT_APPS=[  /* รายการเริ่มต้น — ใช�
  {n:'SBK Break Dashboard',d:'สรุปการพักของเจ้าหน้าที่ รปภ. แบบเรียลไทม์ แจ้งเตือนกลับเกินเวลา พร้อมรายงานรายวัน/สัปดาห์/เดือน',i:'☕',c:'s',u:'SBK-Break-Dashboard/',g:['#ea580c','#f59e0b']},
  {n:'SBK Fines สรุปยอดปรับ',d:'บันทึกและสรุปยอดปรับ/ชดใช้ค่าเสียหาย หมวด A-B-C แผนก รปภ. พร้อมรายงาน PDF/Excel',i:'💸',c:'s',u:'Security_Fines_A-B-C/',g:['#e11d48','#7c3aed']},
  {n:'SBK บันทึกเหตุการณ์ประจำวัน',d:'Daily Log บันทึกเหตุการณ์รายวัน ซิงก์ Google Sheets พร้อมรายงานสรุป A4 (PDF/JPEG)',i:'📒',c:'s',u:'SBK-Daily-Log/',g:['#16a34a','#0ea5e9']},
+ {n:'SCI Dashboard ตรวจร้านค้า',d:'Store Checkpoint Inspection สรุปผลการตรวจจุดตรวจร้านค้า แผนกรักษาความปลอดภัย',i:'📋',c:'s',u:'SCI_Dashboard/',g:['#0d9488','#2563eb']},
  {n:'Dashboard รถยนต์พนักงานร้านค้า',d:'สรุปยอดและตรวจสอบข้อมูลรถยนต์พนักงานร้านค้า',i:'🏪',c:'p',u:'SBK-Shop-Vehicle-Dashboard/',g:['#0891b2','#2563eb'],lock:1},
  {n:'Dashboard รถยนต์พนักงาน',d:'สรุปและตรวจสอบข้อมูลรถยนต์พนักงาน แยกตามแผนก',i:'🪪',c:'p',u:'SBK-Staff-Vehicle-Dashboard/',g:['#9333ea','#ec4899'],lock:1},
  {n:'Car Database Pro',d:'ฐานข้อมูลรถยนต์ในลานจอด',i:'🚗',c:'p',u:'Car_Dadabase_Pro/',g:['#16a34a','#84cc16']},
