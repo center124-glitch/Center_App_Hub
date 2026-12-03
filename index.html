@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<!-- SBK Center Hub v31 — v31: การ์ดเตี้ยที่ชื่อยาว 2 บรรทัดไม่ทับคำอธิบายแล้ว; เพิ่มแอป "SBK CCTV Map" (App_CCTV_Map/#f1, หมวด รปภ. & CCTV) และ "LPR Repeat Analytics" (หมวด ลานจอด & ร้านค้า); ลิงก์แอปใส่ #hash/?query ต่อท้ายโฟลเดอร์ได้
+<!-- SBK Center Hub v33 — v33: หน้าเปิดระบบใหม่ (ประตูแสงเปิด, วงแหวนความคืบหน้ารอบโลโก้, ไอคอนแอปจริงโคจรรอบแล้วบินลงการ์ดของตัวเองตอนเข้า Hub, คลื่นวงแหวนตามรูเผยหน้า), ขนาดหน้าเปิดสมส่วนจอใหญ่;
+     แถบหมวดแบบแคปซูลเลื่อน, สลับโหมดมืดแบบวงกลมขยายจากปุ่ม, เปิดแอปในหน้าขยายออกจากการ์ด, หัวเว็บไล่สีไหล
+     v32 — v32: พรีวิวหน้าจอแอปจริงเมื่อวางเมาส์บนการ์ด/ปุ่ม 'ใช้ล่าสุด' (ปุ่ม 👁️ เปิด/ปิด), ไฟส่องตามเมาส์ + ขอบเรืองแสงหมุน + ลูกศรวิ่ง, วางเมาส์บนแท็บหมวดเพื่อไฮไลต์การ์ดในหมวด
+     v31 — v31: การ์ดเตี้ยที่ชื่อยาว 2 บรรทัดไม่ทับคำอธิบายแล้ว; เพิ่มแอป "SBK CCTV Map" (App_CCTV_Map/#f1, หมวด รปภ. & CCTV) และ "LPR Repeat Analytics" (หมวด ลานจอด & ร้านค้า); ลิงก์แอปใส่ #hash/?query ต่อท้ายโฟลเดอร์ได้
      v30 — v30: เพิ่มแอป "SCI Dashboard ตรวจร้านค้า" (SCI_Dashboard) หมวด รปภ. & CCTV
      v29 — v29: ออกแบบเอฟเฟกต์/อนิเมชันก่อนเข้าระบบใหม่ (ห้องควบคุมกำลังบูต + เปิดเข้าสู่ Hub แบบเจาะวงกลม การ์ดไหลเข้าแบบ 3D)
      v28 — v28: เมนูแอดมินบันทึกในเบราว์เซอร์เครื่องนี้ ไม่ต้องใช้ Apps Script; แอปเริ่มต้นใหม่ในเวอร์ชันหน้าเติมให้อัตโนมัติ; แก้บั๊ก v27 คำทักทาย/ประกายดาวไม่แสดง
@@ -61,7 +64,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
    ลำดับ: พื้นหลังห้องควบคุม (แสงไล่สี + พื้นกริดเคลื่อน) → โลโก้ซูมจากเบลอ + วงโคจร 2 วง + คลื่นเรดาร์
           → ชื่อระบบพลิกขึ้นทีละตัวอักษร → นาฬิกา → สถานะบูต 3 ขั้น + แถบความคืบหน้า
           → ออก: เจาะรูวงกลมจากโลโก้ขยายเผยหน้า Hub แล้วหัวเว็บ/การ์ดไหลเข้าทีละใบ */
-@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+@property --r{syntax:'<length>';inherits:true;initial-value:0px}  /* v33: inherits → ::after ใช้รัศมีเดียวกันวาดขอบแสง */
 .scr{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;cursor:pointer;padding:24px;
  background:radial-gradient(ellipse 120% 90% at 50% 38%,#2b1458 0%,#140b33 46%,#06061a 100%)}
 .scr.hide{pointer-events:none;animation:sxOut .95s cubic-bezier(.7,0,.3,1) forwards;
@@ -88,8 +91,8 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 .semb i{position:absolute;bottom:-10px;border-radius:50%;opacity:0;animation:sxRise linear infinite}
 @keyframes sxRise{10%{opacity:.9}80%{opacity:.6}to{transform:translate(var(--dx),-108vh);opacity:0}}
 /* เนื้อหากลางจอ */
-.sc{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:560px}
-.lgw{position:relative;width:clamp(150px,34vw,210px);aspect-ratio:1;display:grid;place-items:center;margin-bottom:6px}
+.sc{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:640px}
+.lgw{position:relative;width:clamp(140px,min(34vw,27vmin),250px);aspect-ratio:1;display:grid;place-items:center;margin-bottom:6px}
 .orbit{position:absolute;inset:0;border-radius:50%;opacity:0;animation:sxSpin 2.4s linear infinite,sxFade .6s .35s forwards;
  background:conic-gradient(from 0deg,transparent 0 55%,#fb923c 72%,#f43f5e 86%,#fff 92%,transparent 93%);
  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
@@ -102,7 +105,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 @keyframes sxLogo{0%{transform:scale(.35) rotate(-24deg);opacity:0;filter:blur(14px)}60%{opacity:1}100%{transform:none;filter:drop-shadow(0 14px 30px rgba(244,63,94,.45))}}
 @keyframes sxFloat{50%{transform:translateY(-8px)}}
 /* ชื่อระบบ: ตัวอักษรพลิกขึ้นทีละตัว + แสงวิ่ง */
-.stitle{position:relative;font-size:clamp(26px,7vw,46px);font-weight:700;letter-spacing:3px;line-height:1.3;white-space:nowrap;perspective:600px}
+.stitle{position:relative;font-size:clamp(26px,min(7vw,6.4vmin),60px);font-weight:700;letter-spacing:3px;line-height:1.3;white-space:nowrap;perspective:600px}
 .stitle span{display:inline-block;opacity:0;transform-origin:50% 100%;animation:sxLetter .65s cubic-bezier(.2,1.3,.4,1) calc(.55s + var(--i)*45ms) forwards,sxGlint .7s ease-in-out calc(1.6s + var(--i)*45ms);
  background:linear-gradient(180deg,#fff 30%,#fed7aa);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 14px rgba(244,63,94,.45))}
 .stitle span.sp0{width:.45em}
@@ -113,13 +116,13 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 .dt{position:relative;margin-top:6px;padding:10px 28px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.15);opacity:0;animation:sxUp .7s 1.25s ease-out forwards}
 .dt .d{font-size:clamp(13px,3.5vw,16px);color:#ddd6fe}
-.dt .t{font-size:clamp(30px,9vw,52px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:3px;line-height:1.25;
+.dt .t{font-size:clamp(30px,min(9vw,7vmin),62px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:3px;line-height:1.25;
  background:linear-gradient(90deg,#fdba74,#fb7185,#c4b5fd,#67e8f9,#fdba74);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sxGrad 6s linear infinite}
 @keyframes sxGrad{to{background-position:300% 0}}
 /* สถานะบูต */
-.sboot{width:min(380px,86vw);margin-top:10px;opacity:0;animation:sxUp .6s .3s ease-out forwards} /* ชื่อคลาสต้องไม่ชนกับ body.boot (อนิเมชันตอนเข้า Hub) */
+.sboot{width:min(460px,86vw);margin-top:10px;opacity:0;animation:sxUp .6s .3s ease-out forwards} /* ชื่อคลาสต้องไม่ชนกับ body.boot (อนิเมชันตอนเข้า Hub) */
 .bsteps{display:flex;justify-content:space-between;gap:6px;margin-bottom:8px}
-.bs{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:rgba(255,255,255,.5);transition:color .3s;white-space:nowrap}
+.bs{display:inline-flex;align-items:center;gap:6px;font-size:clamp(12px,1.6vmin,14px);color:rgba(255,255,255,.5);transition:color .3s;white-space:nowrap}
 .bs b{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:10px;transition:.3s;flex:none}
 .bs.on{color:#fff}.bs.on b{border-color:#fb923c;border-top-color:transparent;animation:sxSpin .7s linear infinite}
 .bs.ok{color:#bbf7d0}.bs.ok b{border-color:#22c55e;background:#22c55e;color:#04210f;animation:sxPop .35s ease-out}
@@ -133,6 +136,40 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 @keyframes sxBlink{50%{opacity:.35}}
 @media(max-height:560px){.lgw{width:110px}.dt{padding:4px 18px;margin-top:2px}.dt .t{font-size:28px}.sboot{margin-top:4px}.sc{gap:4px}.hint{display:none}}
 @media(max-height:420px){.scr .sub,.dt .d{display:none}}
+
+/* ===== v33: หน้าเปิดระบบ — ประตูแสงเปิด · วงแหวนความคืบหน้า · วงโคจรไอคอนแอป · บินลงการ์ด ===== */
+/* 1) ประตูแสง: ครึ่งบน/ล่างสีเข้มแยกออกจากเส้นแสงกลางจอ (เหมือนจอห้องควบคุมเปิดเครื่อง) */
+.sdoor{position:absolute;left:0;right:0;height:50.5%;z-index:5;background:#05051a;pointer-events:none;animation:sxDoor .8s cubic-bezier(.75,0,.2,1) .18s forwards}
+.sdoor.t{top:0;--dy:-100%}.sdoor.b{bottom:0;--dy:100%}
+.sdoor.t::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#fb923c 20%,#fff 50%,#818cf8 80%,transparent);
+ box-shadow:0 0 18px 3px rgba(251,146,60,.8),0 0 60px 10px rgba(129,140,248,.45);transform:scaleX(0);animation:sxSeam .32s ease-out forwards}
+@keyframes sxSeam{to{transform:scaleX(1)}}
+@keyframes sxDoor{to{transform:translateY(var(--dy));opacity:0}}
+/* 2) วงแหวนความคืบหน้ารอบโลโก้ — วิ่งตรงกับแถบโหลดด้านล่าง */
+.pring{position:absolute;inset:-7%;width:114%;height:114%;transform:rotate(-90deg);overflow:visible;opacity:0;animation:sxFade .5s .55s forwards}
+.pring circle{fill:none;stroke-width:2.2}
+.pring .trk{stroke:rgba(255,255,255,.12)}
+.pring .val{stroke:url(#prg);stroke-linecap:round;stroke-dasharray:0 100;filter:drop-shadow(0 0 5px rgba(251,146,60,.9))}
+.pring .dot{fill:#fff;stroke:none;filter:drop-shadow(0 0 6px #fff)}
+/* 3) วงโคจรไอคอนแอป (สร้างด้วย JS ตามรายการแอปจริง) — อยู่ชั้นบนสุดเพื่อบินต่อไปลงการ์ดได้ตอนเข้า Hub */
+#flyL{position:fixed;inset:0;z-index:102;pointer-events:none}
+#sorb{position:absolute;inset:0;pointer-events:none}  /* ระหว่างหน้าเปิด: ไอคอนอยู่ใน splash → ซ้อนหน้า/หลังโลโก้-ข้อความได้จริง (z 1 = หลัง, 3 = หน้า) */
+.fb{position:absolute;left:0;top:0;width:var(--fz,40px);height:var(--fz,40px);margin:calc(var(--fz,40px)/-2) 0 0 calc(var(--fz,40px)/-2);border-radius:30%;
+ display:grid;place-items:center;font-size:calc(var(--fz,40px)*.56);line-height:1;font-style:normal;background:linear-gradient(135deg,var(--a),var(--b));
+ box-shadow:0 4px 10px -3px var(--a),inset 0 1px 0 rgba(255,255,255,.45);will-change:transform}
+.strack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;animation:sxFade 1s 1s forwards}
+.strack ellipse{fill:none;stroke:rgba(255,255,255,.13);stroke-width:1.2;stroke-dasharray:3 9;animation:sxDash 30s linear infinite}
+@keyframes sxDash{to{stroke-dashoffset:-240}}
+/* 4) ขอบแสงตามขอบรูที่เจาะเผยหน้า Hub — ใช้ gradient ชั้นเดียวบน splash (ใช้ --r ตัวเดียวกับ mask จึงตรงขอบพอดี และเบากว่าวงแหวนขนาดใหญ่) */
+.scr.hide::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;
+ background:radial-gradient(circle at var(--cx,50%) var(--cy,40%),transparent var(--r),#fff calc(var(--r) + 2px),rgba(253,186,116,.75) calc(var(--r) + 7px),rgba(129,140,248,.35) calc(var(--r) + 26px),transparent calc(var(--r) + 70px))}
+/* 5) การ์ดลงจอด: ซ่อนไว้จนไอคอนที่บินมาถึง แล้วเด้งขึ้นพร้อมแสงวาบ */
+.card.land{opacity:0}
+.card.land.lgo{opacity:1;animation:landIn .6s cubic-bezier(.2,1.35,.4,1) both}  /* opacity:1 = ค่าปลายทางของคีย์เฟรม from-only */
+@keyframes landIn{from{opacity:0;transform:perspective(800px) scale(.82) rotateX(14deg);filter:brightness(1.8) saturate(1.3)}}
+.card.lgo::before{animation:landShine .9s ease-out both;animation-delay:inherit}
+@keyframes landShine{from{left:-80%}to{left:150%}}
+@media(prefers-reduced-motion:reduce){.sdoor{display:none}.pring{animation:none;opacity:1}#flyL,#sorb{display:none}.card.land{opacity:1}.strack{display:none}}
 /* ===== v29: เข้าสู่หน้า Hub — หัวเว็บเลื่อนลง ข้อมูลเด้ง การ์ดไหลขึ้นทีละใบ ===== */
 body.boot header{animation:drop .8s cubic-bezier(.2,1.2,.35,1) both}
 body.boot .hgreet,body.boot .chips .chip{animation:sxPop2 .6s cubic-bezier(.2,1.4,.4,1) both}
@@ -210,6 +247,82 @@ main{max-width:1480px;margin:0 auto;padding:18px;position:relative}
 .rip{position:absolute;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rp .65s ease-out forwards;pointer-events:none}
 @keyframes rp{to{transform:scale(4.5);opacity:0}}
 .empty{text-align:center;color:var(--muted);padding:50px 10px}
+
+/* ===== v33: ลูกเล่นหน้า Hub ===== */
+/* หัวเว็บไล่สีไหลช้าๆ */
+header{background-size:220% 100%;animation:hdrFlow 18s ease-in-out infinite alternate}
+@keyframes hdrFlow{to{background-position:100% 0}}
+body.boot header{animation:drop .8s cubic-bezier(.2,1.2,.35,1) both,hdrFlow 18s ease-in-out .8s infinite alternate}
+/* แถบหมวด: แคปซูลสีเลื่อนตามหมวดที่เลือก (สปริง) แทนการสลับสีทันที */
+.tabs{position:relative}
+.tabs .tind{position:absolute;left:0;top:0;height:0;border-radius:99px;pointer-events:none;z-index:0;
+ background:linear-gradient(120deg,#4f46e5,#db2777);box-shadow:0 6px 16px rgba(124,58,237,.4);transition:transform .5s cubic-bezier(.3,1.35,.45,1),width .5s cubic-bezier(.3,1.35,.45,1)}
+.tabs.ind .tab{position:relative;z-index:1}
+.tabs.ind .tab.on{background:transparent;border-color:transparent;box-shadow:none;animation:none;transition:color .25s .1s}
+/* ปุ่มบนหัวเว็บ: ไอคอนขยับเมื่อชี้ */
+@media(hover:hover){#adminBtn:hover{animation:gear 1s ease-in-out}#pvBtn:hover{animation:blink2 .5s}.ib:hover{transform:translateY(-2px)}}
+@keyframes gear{to{transform:rotate(180deg)}}
+@keyframes blink2{40%{transform:scaleY(.2)}}
+/* เปิดแอปในหน้า: ขยายออกจากการ์ดที่กด */
+#viewer.on.zoom{animation:vzoom .5s cubic-bezier(.2,.9,.25,1)}
+@keyframes vzoom{from{clip-path:circle(0 at var(--ox,50%) var(--oy,50%));opacity:.6}to{clip-path:circle(150vmax at var(--ox,50%) var(--oy,50%));opacity:1}}
+/* สลับโหมดมืด/สว่าง: วงกลมขยายจากปุ่ม (View Transitions — เบราว์เซอร์ที่ไม่รองรับจะสลับปกติ) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){header{animation:none}.tabs .tind{transition:none}#viewer.on.zoom{animation:none}}
+/* ===== v32: พรีวิวแอปเมื่อวางเมาส์ + เอฟเฟกต์การ์ด ===== */
+.card{--mx:50%;--my:50%}
+.spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+ background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,255,255,.30),transparent 60%)}
+.card .rim{position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:2px;opacity:0;transition:opacity .35s;
+ background:conic-gradient(from var(--ang,0deg),transparent 0 70%,rgba(255,255,255,.95) 82%,transparent 94%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.go .garr{display:inline-block;transition:transform .25s}
+@media(hover:hover){
+ .card:hover .spot{opacity:1}
+ .card:hover .rim{opacity:1;animation:spin 2.4s linear infinite}
+ .card:hover{box-shadow:0 20px 40px -10px var(--glow,rgba(0,0,0,.35)),0 0 0 1px rgba(255,255,255,.25) inset}
+ .card:hover .go .garr{animation:arr .9s ease-in-out infinite}
+ .tab:hover{box-shadow:0 8px 18px rgba(124,58,237,.22)}
+ .rc{transition:transform .2s,box-shadow .2s,border-color .2s}
+ .rc:hover{transform:translateY(-2px);border-color:#a78bfa;box-shadow:0 8px 18px rgba(124,58,237,.2)}
+}
+@keyframes arr{50%{transform:translateX(5px)}}
+/* วางเมาส์บนแท็บหมวด → ไฮไลต์การ์ดในหมวดนั้นก่อนกด */
+.grid.peek .card{transition:transform .3s,box-shadow .3s,opacity .3s,filter .3s}
+.grid.peek .card:not(.hit){opacity:.28;filter:grayscale(.7) blur(.5px);transform:scale(.96)}
+.grid.peek .card.hit{transform:translateY(-4px) scale(1.02);box-shadow:0 16px 32px -8px var(--glow,rgba(0,0,0,.3))}
+/* กล่องพรีวิว */
+#pv{position:fixed;left:0;top:0;z-index:60;width:var(--pw,380px);pointer-events:none;opacity:0;visibility:hidden;
+ transform:translate3d(var(--px,0),var(--py,0),0) scale(.92);transform-origin:var(--po,left center);filter:blur(4px);
+ transition:opacity .22s,transform .28s cubic-bezier(.2,1.2,.4,1),filter .25s,visibility 0s .28s}
+#pv.on{opacity:1;visibility:visible;transform:translate3d(var(--px,0),var(--py,0),0) scale(1);filter:none;transition:opacity .22s,transform .32s cubic-bezier(.2,1.2,.4,1),filter .25s}
+.pvb{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);
+ box-shadow:0 26px 60px -12px rgba(15,16,48,.45),0 0 0 4px color-mix(in srgb,var(--pg1,#6366f1) 22%,transparent)}
+.pvh{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff;background:linear-gradient(120deg,var(--pg1),var(--pg2))}
+.pvh .pi{font-size:24px;line-height:1}.pvh b{font-size:14px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvh small{font-size:11px;opacity:.85;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvh .pt{min-width:0;flex:1}.pvh .lv{font-size:10px;background:rgba(0,0,0,.25);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pvh .lv i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:4px;box-shadow:0 0 0 0 #4ade80;animation:lvp 1.6s infinite}
+@keyframes lvp{70%{box-shadow:0 0 0 6px transparent}}
+.pvs{position:relative;height:var(--ph,238px);overflow:hidden;background:#0b0c22}
+.pvs iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform:scale(var(--ps,.297));transform-origin:0 0;opacity:0;transition:opacity .45s;pointer-events:none;background:#fff}
+.pvs iframe.show{opacity:1}
+.pvp{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;color:#fff;text-align:center;
+ background:linear-gradient(135deg,var(--pg1),var(--pg2));transition:opacity .45s}
+.pvp .bi{font-size:56px;animation:bobi 2.2s ease-in-out infinite}
+.pvp .ld{font-size:12px;opacity:.9}.pvp .bar{width:150px;height:4px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.pvp .bar::after{content:"";display:block;width:40%;height:100%;border-radius:9px;background:#fff;animation:bar 1.1s ease-in-out infinite}
+@keyframes bar{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+.pvp::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);background-size:250% 100%;animation:shim 1.6s linear infinite}
+@keyframes shim{from{background-position:130% 0}to{background-position:-130% 0}}
+#pv.ready .pvp{opacity:0}
+.pvf{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;font-size:11px;color:var(--muted)}
+.pvf kbd{font:inherit;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+#pvBtn[aria-pressed="false"]{opacity:.55}
+@media(prefers-reduced-motion:reduce){.card:hover .rim,.pvp .bi,.pvp::before,.pvp .bar::after,.card:hover .go .garr{animation:none}#pv,#pv.on{transition:opacity .15s,visibility 0s;transform:translate3d(var(--px,0),var(--py,0),0);filter:none}}
+
 .empty button{margin-top:12px;padding:10px 18px;border-radius:12px;background:var(--brand);color:#fff;font-weight:600}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(hover:none){.kbd{display:none}}
@@ -448,8 +561,12 @@ body.noscroll #net{top:calc(66px + env(safe-area-inset-top,0px))}
  <div class="sbg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i></div>
  <div class="sgrid" aria-hidden="true"></div>
  <div class="semb" id="semb" aria-hidden="true"></div>
+ <div id="sorb" aria-hidden="true"></div>
+ <svg class="strack" id="strack" aria-hidden="true"><ellipse id="sell" cx="50%" cy="50%" rx="0" ry="0"/></svg>
  <div class="sc">
   <div class="lgw" aria-hidden="true"><i class="rip2"></i><i class="rip2 d2"></i><i class="rip2 d3"></i><div class="orbit"></div><div class="orbit o2"></div>
+   <svg class="pring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="prg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset=".5" stop-color="#f43f5e"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+    <circle class="trk" cx="50" cy="50" r="48"/><circle class="val" id="pring" cx="50" cy="50" r="48" pathLength="100"/><circle class="dot" id="pdot" cx="98" cy="50" r="1.8"/></svg>
    <svg class="logo" viewBox="0 0 120 120"><use href="#logo"/></svg></div>
   <h1 class="stitle" id="stitle" aria-label="SBK CENTER HUB">SBK CENTER HUB</h1>
   <div class="sub">ศูนย์รวมระบบปฏิบัติการ ห้อง Center · Seacon Bangkae</div>
@@ -461,7 +578,9 @@ body.noscroll #net{top:calc(66px + env(safe-area-inset-top,0px))}
   </div>
   <div class="hint">แตะหน้าจอหรือกดปุ่มใดก็ได้ เพื่อเข้าทันที</div>
  </div>
+ <i class="sdoor t" aria-hidden="true"></i><i class="sdoor b" aria-hidden="true"></i>
 </div>
+<div id="flyL" aria-hidden="true"></div>
 
 <!-- ตัวดูแอปในหน้า -->
 <div id="viewer" role="dialog" aria-modal="true" aria-labelledby="vtitle">
@@ -485,6 +604,7 @@ body.noscroll #net{top:calc(66px + env(safe-area-inset-top,0px))}
   <div class="chips"><div class="chip"><b id="nApps">0</b><span>แอปทั้งหมด</span></div><div class="chip"><b id="nCats">0</b><span>หมวดงาน</span></div></div>
  </div>
  <button class="ib" id="adminBtn" title="จัดการแอป (เพิ่ม/ลบ/เรียงลำดับ)" aria-label="จัดการแอป">⚙️</button>
+ <button class="ib" id="pvBtn" aria-pressed="true" title="พรีวิวแอปเมื่อวางเมาส์บนการ์ด (เปิด/ปิด)" aria-label="พรีวิวแอปเมื่อวางเมาส์">👁️</button>
  <button class="ib" id="theme" aria-label="สลับโหมดมืด/สว่าง">🌙</button>
  <button class="ib" id="mode" aria-label="สลับวิธีเปิดแอป"></button>
  <div class="clk"><span data-d></span><b data-t></b></div>
@@ -496,9 +616,10 @@ body.noscroll #net{top:calc(66px + env(safe-area-inset-top,0px))}
  <div class="grid" id="grid"></div>
  <div class="empty" id="empty" hidden>🔎 ไม่พบแอปในหมวดนี้<br><button id="resetF">แสดงทั้งหมด</button></div>
 </main>
-<footer>SBK Center Hub v31 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ</span><br><span class="srcinfo" id="srcInfo"></span></footer>
+<footer>SBK Center Hub v33 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ · วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่างแอป (👁️ เปิด/ปิด)</span><br><span class="srcinfo" id="srcInfo"></span></footer>
 
 <!-- ===== v27: เมนูแอดมิน ===== -->
+<div id="pv" aria-hidden="true"><div class="pvb"><div class="pvh"><span class="pi"></span><div class="pt"><b></b><small></small></div><span class="lv"><i></i>LIVE</span></div><div class="pvs" inert><div class="pvp"><div class="bi"></div><div class="bar"></div><div class="ld">กำลังโหลดตัวอย่าง…</div></div></div><div class="pvf"><span>🖱️ คลิกเพื่อเปิดแอป</span><span><kbd>Esc</kbd> ปิดพรีวิว</span></div></div></div>
 <div id="adm" hidden role="dialog" aria-modal="true" aria-labelledby="admT">
  <div class="apanel">
   <div class="abar"><b id="admT">⚙️ จัดการแอป</b>
@@ -559,7 +680,7 @@ addEventListener('error',e=>{if(e.target&&e.target!==window)return;reportError(e
 addEventListener('unhandledrejection',e=>reportError(e.reason));
 
 /* ===== 1. ตั้งค่า ===== */
-const SPLASH_MS=3000;          // ระยะแสดงหน้าเปิดระบบ 3 วินาที (ปรับได้ 2–4 วินาที) · แตะ/กดปุ่มเพื่อข้ามได้
+const SPLASH_MS=3400;          // ระยะแสดงหน้าเปิดระบบ 3 วินาที (ปรับได้ 2–4 วินาที) · แตะ/กดปุ่มเพื่อข้ามได้
 const LOAD_SLOW_MS=8000,LOAD_FAIL_MS=25000;
 const B='https://center124-glitch.github.io/';
 /* u = โฟลเดอร์บน GitHub Pages (ตรวจแล้วว่าเปิดได้จริง แม้ชื่อบางตัวดูแปลก เช่น "-CCTV_OPS", "Car_Dadabase_Pro" — ห้ามแก้ตัวสะกด) */
@@ -658,7 +779,14 @@ function initTheme(){
 function toggleTheme(){
  $('#theme').classList.remove('spin');void $('#theme').offsetWidth;$('#theme').classList.add('spin');
  const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
- applyTheme(t);ls.set('hubTheme',t);
+ const r=$('#theme').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ if(document.startViewTransition&&!reduce){
+  try{const vt=document.startViewTransition(()=>applyTheme(t));
+   vt.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},
+    {duration:650,easing:'cubic-bezier(.5,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+  }catch(e){applyTheme(t)}
+ }else applyTheme(t);
+ ls.set('hubTheme',t);
  toast(t==='dark'?'เปลี่ยนเป็นโหมดมืดแล้ว':'เปลี่ยนเป็นโหมดสว่างแล้ว','ok');
 }
 
@@ -667,12 +795,13 @@ function render(){
  if(cat!=='all'&&!APPS.some(a=>a.c===cat))cat='all';
  const list=APPS.filter(a=>cat==='all'||a.c===cat);
  const key=cat+'|'+list.map(a=>a.u).join(),an=key!==lastKey;lastKey=key; // เล่นอนิเมชันเฉพาะตอนผลลัพธ์เปลี่ยน
- $('#grid').innerHTML=list.map((a,x)=>`<button type="button" class="card${an?' anim':''}${a.lock?' locked':''}" style="background:linear-gradient(135deg,${a.g[0]},${a.g[1]});animation-delay:${x*60}ms" data-u="${esc(a.u)}" aria-label="เปิด ${esc(a.n)}">
+ $('#grid').innerHTML=list.map((a,x)=>`<button type="button" class="card${landMode?' land':an?' anim':''}${a.lock?' locked':''}" style="background:linear-gradient(135deg,${a.g[0]},${a.g[1]});--glow:${a.g[0]}aa;animation-delay:${x*60}ms" data-u="${esc(a.u)}" data-c="${a.c}" aria-label="เปิด ${esc(a.n)}">
   ${a.lock?'<span class="lock" title="ต้องใช้รหัสผ่านเจ้าหน้าที่">🔒<span class="lt"> รหัสผ่าน</span></span>':''}
-  <div class="ic" aria-hidden="true" style="animation-delay:-${(x*0.45).toFixed(2)}s">${esc(a.i)}</div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><span class="go">เปิดแอป →</span></button>`).join('');
+  <div class="ic" aria-hidden="true" style="animation-delay:-${(x*0.45).toFixed(2)}s">${esc(a.i)}</div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><span class="go">เปิดแอป <span class="garr">→</span></span><i class="spot" aria-hidden="true"></i><i class="rim" aria-hidden="true"></i></button>`).join('');
  $('#empty').hidden=list.length>0;
  if(cat!=='all'&&!APPS.some(a=>a.c===cat))cat='all'; // หมวดที่ถูกลบแอปหมดแล้ว → กลับไปหมวดทั้งหมด
  $('#tabs').innerHTML=CATS.filter(c=>c[0]==='all'||APPS.some(a=>a.c===c[0])).map(c=>`<button type="button" role="tab" aria-selected="${c[0]===cat}" class="tab ${c[0]===cat?'on':''}" data-c="${c[0]}">${esc(c[1])}<span class="n">${c[0]==='all'?APPS.length:APPS.filter(a=>a.c===c[0]).length}</span></button>`).join('');
+ moveTabInd();
  scheduleFit();
 }
 /* ===== v25: จัดการ์ดพอดีกรอบ =====
@@ -757,6 +886,187 @@ function ripple(card,e){
  const r=card.getBoundingClientRect(),d=document.createElement('span');d.className='rip';
  d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';card.appendChild(d);setTimeout(()=>d.remove(),700);
 }
+/* ===== v32: พรีวิวแอปเมื่อวางเมาส์ =====
+   ทำไม: ช่วยให้เห็นหน้าตาแอปก่อนกดเปิด โดยไม่ต้องสลับแท็บไปมา
+   - ใช้ iframe ของแอปจริง (ข้อมูลสด) ขนาด 1280×800 แล้วย่อด้วย transform → เห็นหน้าจอแบบคอมพิวเตอร์ทั้งหน้า
+   - โหลดหลังวางเมาส์ค้าง ~0.45 วินาที กันโหลดทุกการ์ดที่เมาส์แค่ลากผ่าน
+   - เก็บ iframe ล่าสุดไว้ 3 ตัว (LRU) วางเมาส์ซ้ำจะขึ้นทันที; เกินนั้นทิ้งตัวเก่าสุดเพื่อไม่ให้เครื่องหน่วง
+   - sandbox ไม่มี allow-modals/allow-popups/allow-top-navigation: แอปในพรีวิวเด้ง alert, เปิดหน้าต่าง หรือพาออกจาก Hub ไม่ได้
+   - ทำงานเฉพาะอุปกรณ์ที่มีเมาส์จริงและจอกว้าง ≥ 900px (มือถือ/แท็บเล็ตไม่มี hover) */
+const PV={delay:450,hide:140,max:3,w:380,canHover:matchMedia('(hover:hover) and (pointer:fine)')};
+let pvOn=true,pvT=0,pvHT=0,pvCur=null,pvSrc=null,pvIdleT=0;
+const pvCache=new Map();   // url → iframe
+function pvAllowed(){return pvOn&&PV.canHover.matches&&innerWidth>=900&&!viewing&&$('#adm').hidden&&!document.body.classList.contains('boot')}
+function pvFrame(url){
+ let f=pvCache.get(url);
+ if(f){pvCache.delete(url);pvCache.set(url,f);return f}   // ย้ายไปท้าย = ใช้ล่าสุด
+ f=document.createElement('iframe');f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.loading='eager';
+ f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms');
+ f.referrerPolicy='no-referrer';f.title='ตัวอย่าง';
+ f.addEventListener('load',()=>{f.dataset.ok='1';if(pvCur&&urlOf(pvCur)===url)setTimeout(()=>pvReady(f),250)});   // รอแอปวาดหน้าแรกนิดหนึ่ง
+ f.src=url;$('#pv .pvs').appendChild(f);pvCache.set(url,f);
+ while(pvCache.size>PV.max){const [k,old]=pvCache.entries().next().value;pvCache.delete(k);old.remove()}
+ return f;
+}
+function pvReady(f){if(!pvCur||f.parentNode==null||urlOf(pvCur)!==f.dataset.u)return;f.classList.add('show');$('#pv').classList.add('ready')}
+function pvPlace(el){
+ const P=$('#pv'),r=el.getBoundingClientRect(),W=Math.min(PV.w,innerWidth-24),sc=W/1280,H=Math.round(800*sc),gap=14;
+ P.style.setProperty('--pw',W+'px');P.style.setProperty('--ph',H+'px');P.style.setProperty('--ps',sc.toFixed(4));
+ const tot=P.offsetHeight||H+80;   // วัดความสูงจริง (หัว/ท้ายกล่องขึ้นกับฟอนต์)
+ let x,y,o;
+ if(r.right+gap+W<=innerWidth-8){x=r.right+gap;o='left center'}            // ขวาของการ์ด
+ else if(r.left-gap-W>=8){x=r.left-gap-W;o='right center'}                 // ซ้ายของการ์ด
+ else{x=Math.min(Math.max(8,r.left+r.width/2-W/2),innerWidth-W-8);o='center top'}
+ if(o==='center top'){y=r.bottom+gap;if(y+tot>innerHeight-8){y=r.top-gap-tot;o='center bottom'}}
+ else y=r.top+r.height/2-tot/2;
+ y=Math.min(Math.max(8,y),innerHeight-tot-8);
+ P.style.setProperty('--px',Math.round(x)+'px');P.style.setProperty('--py',Math.round(y)+'px');P.style.setProperty('--po',o);
+}
+function pvShow(el){
+ const a=byU(el.dataset.u);if(!a||!pvAllowed())return;
+ const P=$('#pv'),url=urlOf(a);pvCur=a;pvSrc=el;clearTimeout(pvIdleT);
+ P.style.setProperty('--pg1',a.g[0]);P.style.setProperty('--pg2',a.g[1]);
+ P.querySelector('.pi').textContent=a.i;P.querySelector('.pvh b').textContent=a.n;
+ P.querySelector('.pvh small').textContent=(a.lock?'🔒 ต้องใช้รหัสผ่าน · ':'')+url.replace(/^https?:\/\//,'');
+ P.querySelector('.bi').textContent=a.i;
+ const ld=P.querySelector('.ld');ld.textContent=navigator.onLine?'กำลังโหลดตัวอย่าง…':'ออฟไลน์ — แสดงตัวอย่างไม่ได้';
+ P.querySelectorAll('.pvs iframe').forEach(x=>x.classList.remove('show'));P.classList.remove('ready');
+ pvPlace(el);
+ if(navigator.onLine){const f=pvFrame(url);f.dataset.u=url;if(f.dataset.ok)pvReady(f)}
+ P.classList.add('on');
+}
+function pvHide(now){
+ clearTimeout(pvT);clearTimeout(pvHT);
+ const go=()=>{$('#pv').classList.remove('on');pvCur=null;pvSrc=null;
+  clearTimeout(pvIdleT);pvIdleT=setTimeout(pvFlush,90000)};   // ไม่ได้ใช้พรีวิว 1.5 นาที → ปล่อยหน่วยความจำ
+ if(now)go();else pvHT=setTimeout(go,PV.hide);
+}
+function pvFlush(){pvCache.forEach(f=>f.remove());pvCache.clear()}
+function pvEnter(el){
+ clearTimeout(pvHT);if(!pvAllowed())return;
+ if(pvSrc===el)return;
+ clearTimeout(pvT);
+ // ถ้ากล่องพรีวิวเปิดอยู่แล้ว (ย้ายจากการ์ดหนึ่งไปอีกใบ) ให้สลับเร็วขึ้น
+ pvT=setTimeout(()=>pvShow(el),$('#pv').classList.contains('on')?120:PV.delay);
+}
+function pvLeave(el,to){if(to&&el.contains(to))return;clearTimeout(pvT);if(pvSrc===el||!pvSrc)pvHide()}
+function pvSet(on,save){
+ pvOn=on;$('#pvBtn').setAttribute('aria-pressed',String(on));$('#pvBtn').textContent=on?'👁️':'🙈';
+ if(!on){pvHide(true);pvFlush()}
+ if(save){ls.set('hubPreview',on?'1':'0');toast(on?'เปิดพรีวิวแอปแล้ว — วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่าง':'ปิดพรีวิวแอปแล้ว')}
+}
+/* ไฮไลต์การ์ดตามหมวดเมื่อวางเมาส์บนแท็บ (เฉพาะหน้า "ทั้งหมด") */
+function peek(c){
+ const g=$('#grid');
+ if(!c||c==='all'||cat!=='all'){g.classList.remove('peek');g.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));return}
+ g.querySelectorAll('.card').forEach(x=>x.classList.toggle('hit',x.dataset.c===c));g.classList.add('peek');
+}
+function setupPreview(){
+ pvSet(ls.get('hubPreview')!=='0',false);
+ $('#pvBtn').addEventListener('click',()=>pvSet(!pvOn,true));
+ [['#grid','.card'],['#rec','.rc']].forEach(([box,sel])=>{
+  const B=$(box);
+  B.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest(sel);if(el)pvEnter(el)});
+  B.addEventListener('pointerout',e=>{const el=e.target.closest(sel);if(el)pvLeave(el,e.relatedTarget)});
+  B.addEventListener('focusin',e=>{const el=e.target.closest(sel);if(el&&el.matches(':focus-visible'))pvEnter(el)});
+  B.addEventListener('focusout',()=>pvHide());
+  B.addEventListener('click',()=>pvHide(true),true);
+ });
+ /* ไฟส่องตามเมาส์บนการ์ด */
+ $('#grid').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.card');if(!c)return;
+  const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+ $('#tabs').addEventListener('pointerover',e=>{const t=e.target.closest('.tab');if(t&&e.pointerType==='mouse')peek(t.dataset.c)});
+ $('#tabs').addEventListener('pointerout',e=>{const t=e.target.closest('.tab');if(t&&!(e.relatedTarget&&t.contains(e.relatedTarget)))peek(null)});
+ $('#tabs').addEventListener('click',()=>peek(null),true);
+ addEventListener('scroll',()=>{if(pvCur)pvHide(true)},{passive:true});
+ addEventListener('resize',()=>pvHide(true));
+ addEventListener('blur',()=>pvHide(true));
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&pvCur){pvHide(true);e.stopPropagation()}},true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pvHide(true)});
+}
+/* ===== v33: วงโคจรไอคอนแอปบนหน้าเปิดระบบ → บินลงการ์ดของตัวเองตอนเข้า Hub =====
+   ทำไม: ให้หน้าเปิดระบบ "เชื่อม" กับหน้า Hub จริง — ผู้ใช้เห็นว่าแอปแต่ละตัวไปอยู่ตรงไหน ไม่ใช่แค่ฉากคั่นเวลา
+   - ไอคอนอยู่เลเยอร์ #flyL นอก #splash เพราะ splash ถูกเจาะรู/จางหายตอนออก ไอคอนต้องบินต่อได้
+   - วงโคจรใช้ property `translate` (บินเข้า, WAAPI) + `transform` (หมุนวง, rAF) แยกกัน จึงเล่นพร้อมกันได้ไม่ทับกัน */
+let landMode=false,orbRaf=0,orb=null,zoomFrom=null;
+const ORB_MAX=24;
+function orbGeom(){
+ const W=innerWidth,H=innerHeight,ring=W<700||H<560;
+ const fz=W<600?26:Math.round(Math.min(46,Math.max(34,Math.min(W,H)*.045)));
+ if(ring){   // จอเล็ก: วงแหวนแบบดาวเสาร์รอบโลโก้ (ไม่ทับชื่อ/นาฬิกา/แถบโหลด) — ครึ่งบนลอดหลังโลโก้ ครึ่งล่างอยู่หน้า
+  const l=$('#splash .lgw').getBoundingClientRect(),cx=l.left+l.width/2,cy=l.top+l.height/2;
+  const rf=Math.round(Math.max(22,Math.min(fz,l.width*.24)));   // ไอคอนเล็กลงตามขนาดโลโก้ ไม่แน่นจนทับกัน
+  return {ring,fz:rf,cx,cy,rx:Math.max(80,Math.min(W/2-rf*.6-8,l.width*2.1)),ry:Math.max(24,l.width*.34)};
+ }
+ const sc=$('#splash .sc').getBoundingClientRect(),cx=W/2,cy=sc.top+sc.height/2;
+ // จอใหญ่: วงรีครอบเนื้อหาทั้งหมด ห่างพอไม่ทับข้อความ
+ const rx=Math.min(W/2-fz*.6-6,Math.max(sc.width/2+fz*1.6,Math.min(W*.34,560)));
+ const ry=Math.min(Math.min(cy,H-cy)-fz*.6-6,sc.height/2+fz*1.4);
+ return {ring,fz,cx,cy,rx:Math.max(rx,60),ry:Math.max(ry,60)};
+}
+function setTrack(g){const el=$('#sell');if(!el)return;el.style.display=g.ring?'none':'';el.setAttribute('cx',g.cx);el.setAttribute('cy',g.cy);el.setAttribute('rx',g.rx);el.setAttribute('ry',g.ry)}
+function startOrbit(){
+ const L=$('#sorb');if(!L||reduce||!APPS.length||!L.animate)return;
+ L.innerHTML='';const list=APPS.slice(0,ORB_MAX),n=list.length;
+ orb={g:orbGeom(),t0:performance.now(),els:list.map((a,k)=>{const e=document.createElement('i');e.className='fb';e.textContent=a.i;
+  e.style.setProperty('--a',a.g[0]);e.style.setProperty('--b',a.g[1]);L.appendChild(e);return {e,a,ang:k/n*Math.PI*2-Math.PI/2}})};
+ L.style.setProperty('--fz',orb.g.fz+'px');$('#flyL').style.setProperty('--fz',orb.g.fz+'px');setTrack(orb.g);
+ // บินเข้าจากนอกจอทีละตัว (เริ่มหลังประตูแสงเปิด)
+ orb.els.forEach((o,k)=>{const dx=Math.cos(o.ang)*innerWidth*.7,dy=Math.sin(o.ang)*innerHeight*.7;
+  o.e.animate([{translate:`${dx.toFixed(0)}px ${dy.toFixed(0)}px`,scale:'.2',opacity:0},{opacity:1,offset:.5},{translate:'0px 0px',scale:'1',opacity:1}],
+   {duration:900,delay:700+k*Math.min(55,1100/n),easing:'cubic-bezier(.2,1.1,.35,1)',fill:'backwards'})});
+ const step=()=>{if(!orb||orb.done)return;const t=(performance.now()-orb.t0)/1000,g=orb.g,rot=t*Math.PI*2/48;  // 1 รอบ / 48 วินาที
+  for(const o of orb.els){const a=o.ang+rot,y=Math.sin(a),d=(y+1)/2;   // d: 0 = ไกล (บน) … 1 = ใกล้ (ล่าง)
+   o.e.style.transform=`translate(${(g.cx+Math.cos(a)*g.rx).toFixed(1)}px,${(g.cy+y*g.ry).toFixed(1)}px) scale(${(g.ring?.68+.4*d:.84+.18*d).toFixed(3)})`;
+   const z=y<0?'1':'3';if(o.e.style.zIndex!==z)o.e.style.zIndex=z;                       // ครึ่งบนลอดหลังเนื้อหา ครึ่งล่างอยู่หน้า
+   if(g.ring)o.e.style.filter=`brightness(${(.6+.4*d).toFixed(2)})`}
+  orbRaf=requestAnimationFrame(step)};
+ step();
+ addEventListener('resize',orbResize);
+}
+function orbResize(){if(!orb||orb.done)return;orb.g=orbGeom();$('#sorb').style.setProperty('--fz',orb.g.fz+'px');$('#flyL').style.setProperty('--fz',orb.g.fz+'px');setTrack(orb.g)}
+/* ออก: ไอคอนแต่ละตัวบินโค้งไปยังไอคอนบนการ์ดของแอปนั้น แล้วการ์ดเด้งขึ้นตอนไอคอนถึง */
+function flyToCards(){
+ const cards=[...$('#grid').querySelectorAll('.card')];
+ const go=(c,ms)=>{c.style.animationDelay=ms+'ms';c.classList.add('lgo');setTimeout(()=>{c.classList.remove('land','lgo');c.style.animationDelay=''},ms+900)};
+ const ox=innerWidth/2,oy=orb?orb.g.cy:innerHeight*.4;
+ const radial=c=>{const r=c.getBoundingClientRect();return Math.round(Math.hypot(r.left+r.width/2-ox,r.top+r.height/2-oy)*.4)};
+ if(!orb){cards.forEach(c=>go(c,200+radial(c)));return}   // ไม่มีวงโคจร (เช่นเบราว์เซอร์เก่า) → การ์ดกระจายออกจากจุดกลางเป็นคลื่น
+ orb.done=true;cancelAnimationFrame(orbRaf);removeEventListener('resize',orbResize);
+ const byKey=new Map(cards.map(c=>[c.dataset.u,c])),used=new Set(),fz=orb.g.fz,n=orb.els.length;
+ orb.els.forEach((o,k)=>{
+  const e=o.e,r=e.getBoundingClientRect(),sx=r.left+r.width/2,sy=r.top+r.height/2,sc0=(r.width||fz)/fz;
+  e.getAnimations().forEach(a=>a.cancel());e.style.translate='0px 0px';e.style.scale='1';
+  const c=byKey.get(o.a.u),ic=c&&c.querySelector('.ic'),delay=60+k*Math.min(18,360/n);
+  let tx,ty,ts=1,fade=false;
+  if(ic){const q=ic.getBoundingClientRect();tx=q.left+q.width/2;ty=q.top+q.height/2;ts=Math.max(.6,Math.min(1.8,q.height/fz));used.add(c);
+   if(ty>innerHeight+20){ty=innerHeight+fz;fade=true}}                // การ์ดอยู่ใต้จอ (มือถือ) → บินลงขอบล่างแล้วจาง
+  else{tx=sx+(sx-ox)*1.8;ty=sy+(sy-oy)*1.8;fade=true}                 // แอปเกินจำนวนที่แสดงในวงโคจร/หมวดอื่น → บินออกนอกจอ
+  const mx=(sx+tx)/2+(sy-ty)*.15,my=Math.min(sy,ty)-Math.min(160,40+Math.abs(tx-sx)*.22);  // จุดกลางยกขึ้น → เส้นทางโค้งเป็นธรรมชาติ
+  const dur=720;
+  e.animate([{transform:`translate(${sx}px,${sy}px) scale(${sc0})`,opacity:1},
+             {transform:`translate(${mx}px,${my}px) scale(1.3) rotate(-12deg)`,opacity:1,offset:.5},
+             {transform:`translate(${tx}px,${ty}px) scale(${ts})`,opacity:fade?0:1,offset:.9},
+             {transform:`translate(${tx}px,${ty}px) scale(${ts*1.1})`,opacity:0}],
+            {duration:dur,delay,easing:'cubic-bezier(.45,0,.2,1)',fill:'both'});
+  if(c)go(c,delay+Math.round(dur*.8));
+ });
+ cards.filter(c=>!used.has(c)).forEach(c=>go(c,500+radial(c)));
+ setTimeout(()=>{if(orb&&orb.done){$('#flyL').innerHTML='';orb=null}},60+n*18+900);
+}
+/* แถบหมวด: แคปซูลเลื่อนตามหมวดที่เลือก — วางใหม่ทุกครั้งที่ render (แท็บถูกสร้างใหม่) โดยเริ่มจากตำแหน่งเดิมเพื่อให้เห็นการเลื่อน */
+let tabPrev=null;
+function moveTabInd(){
+ const T=$('#tabs'),on=T&&T.querySelector('.tab.on');if(!on)return;
+ let ind=T.querySelector('.tind');if(!ind){ind=document.createElement('i');ind.className='tind';ind.setAttribute('aria-hidden','true')}
+ T.prepend(ind);T.classList.add('ind');
+ const place=(x,y,w,h)=>{ind.style.width=w+'px';ind.style.height=h+'px';ind.style.transform=`translate(${x}px,${y}px)`};
+ const go=()=>{const x=on.offsetLeft,y=on.offsetTop,w=on.offsetWidth,h=on.offsetHeight;if(!w)return;
+  if(tabPrev&&!reduce){ind.style.transition='none';place(tabPrev.x,y,tabPrev.w,h);void ind.offsetWidth;ind.style.transition=''}
+  place(x,y,w,h);tabPrev={x,w}};
+ if(on.offsetWidth)go();else requestAnimationFrame(go);   // ตอนแรกหน้ายังวางไม่เสร็จ → รอเฟรมถัดไป
+}
+addEventListener('resize',()=>{tabPrev=null;moveTabInd()});
 /* พื้นหลังเครือข่าย Hub (โหนดสีลอย เชื่อมเส้น และเชื่อมหาเมาส์/นิ้ว) */
 function initBg(){
  const cv=$('#bgc'),x=cv.getContext&&cv.getContext('2d'),sp=$('#splash'),vw=$('#viewer');if(!x)return;
@@ -826,11 +1136,14 @@ function loadFrame(url){
  failT=setTimeout(()=>{if(loadState!=='done')setLoad('error','เปิดแอปไม่สำเร็จภายในเวลาที่กำหนด อาจเกิดจากอินเทอร์เน็ตช้า หรือแอปไม่อนุญาตให้แสดงในหน้านี้ — กรุณาลองใหม่ หรือเปิดในแท็บใหม่')},LOAD_FAIL_MS);
 }
 function openApp(u,push=true){
+ pvHide(true);
  const a=byU(u);
  if(!a){toast('ไม่พบแอปที่ต้องการ อาจถูกย้ายหรือเปลี่ยนชื่อแล้ว','err');return false}
  const url=urlOf(a);remember(a.u);
  if(!embed&&push){openTab(url);return true}
  viewing=a;$('#vtitle').textContent=a.i+' '+a.n;
+ const V=$('#viewer');V.classList.toggle('zoom',!!zoomFrom);
+ if(zoomFrom){V.style.setProperty('--ox',zoomFrom.x+'px');V.style.setProperty('--oy',zoomFrom.y+'px')}
  $('#viewer').classList.add('on');document.body.classList.add('noscroll');
  loadFrame(url);
  // v9 ไม่บันทึกประวัติ — ปุ่ม Back ของ Android จะออกจาก Hub ทันที จึง push hash ไว้ให้ Back = ปิดหน้าต่างแอป
@@ -859,15 +1172,19 @@ function enter(){
  if(entered)return;entered=true;
  const sp=$('#splash'),lg=sp.querySelector('.logo');
  if(lg){const r=lg.getBoundingClientRect();if(r.width){sp.style.setProperty('--cx',(r.left+r.width/2)+'px');sp.style.setProperty('--cy',(r.top+r.height/2)+'px')}} // เจาะวงกลมออกจากกลางโลโก้พอดีทุกขนาดจอ
+ if(orb&&!reduce){const F=$('#flyL');orb.els.forEach(o=>{o.e.style.zIndex='';o.e.style.filter='';F.appendChild(o.e)})}  // ย้ายไอคอนออกจาก splash ก่อนเจาะรู จะได้บินต่อได้
  sp.classList.add('hide');
- document.body.classList.add('boot');setTimeout(()=>document.body.classList.remove('boot'),2200);
- lastKey='';render();
+ document.body.classList.add('boot');setTimeout(()=>document.body.classList.remove('boot'),2400);
+ // v33: การ์ดซ่อนไว้ (land) จนไอคอนจากวงโคจรบินมาถึง — วัดตำแหน่งการ์ดหลัง fitGrid จัดวางเสร็จ (2 เฟรม)
+ lastKey='';landMode=!reduce;render();landMode=false;
+ if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(flyToCards));
  countUp($('#nApps'),APPS.length);countUp($('#nCats'),catCount());
  setTimeout(()=>sp.setAttribute('aria-hidden','true'),1000);
 }
 const BOOT=[[0,'กำลังเชื่อมต่อระบบ…'],[.34,'กำลังโหลดรายการแอป…'],[.72,'กำลังเตรียมหน้าจอ…'],[.97,'พร้อมใช้งาน ✓']];
 function startSplash(){
- const s=performance.now(),pg=$('#pg'),pct=$('#pct'),msg=$('#bmsg'),steps=[...document.querySelectorAll('.bs')];
+ const s=performance.now(),pg=$('#pg'),pct=$('#pct'),msg=$('#bmsg'),steps=[...document.querySelectorAll('.bs')],ring=$('#pring'),dot=$('#pdot');
+ try{startOrbit()}catch(e){console.warn('วงโคจรไอคอนใช้ไม่ได้',e)}
  $('#bsApps').textContent=`โหลดรายการแอป (${APPS.length})`;
  setTimeout(enter,SPLASH_MS+150); // สำรองไว้: rAF หยุดเมื่อแท็บอยู่เบื้องหลัง — กลับมาแล้วต้องเข้าได้ ไม่ค้างหน้า Splash
  let last=-1;
@@ -876,6 +1193,7 @@ function startSplash(){
   const t=Math.min((performance.now()-s)/SPLASH_MS,1);
   const p=t<1?1-Math.pow(1-t,2.2):1;                      // เร่งช่วงแรก ชะลอช่วงท้าย ดูเป็นการโหลดจริง
   pg.style.width=(p*100).toFixed(1)+'%';pct.textContent=Math.round(p*100)+'%';
+  if(ring){ring.style.strokeDasharray=(p*100).toFixed(2)+' 100';const a=p*Math.PI*2;dot.setAttribute('cx',(50+48*Math.cos(a)).toFixed(2));dot.setAttribute('cy',(50+48*Math.sin(a)).toFixed(2))}
   let st=0;BOOT.forEach((b,k)=>{if(p>=b[0])st=k});
   if(st!==last){last=st;msg.textContent=BOOT[st][1];
    steps.forEach((el,k)=>{const done=k<st||(st===3);el.classList.toggle('ok',done);el.classList.toggle('on',!done&&k===st)})}
@@ -928,7 +1246,8 @@ function setupIcons(){makeIcons({sym:'logo',name:'SBK Center Hub',short:'Center 
 /* ===== 9. เหตุการณ์ ===== */
 function handleEvents(){
  $('#theme').addEventListener('click',toggleTheme);
- $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){ripple(c,e);openApp(c.dataset.u)}});
+ setupPreview();
+ $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){ripple(c,e);const r=c.getBoundingClientRect();zoomFrom={x:r.left+r.width/2,y:r.top+r.height/2};openApp(c.dataset.u);zoomFrom=null}});
  $('#rec').addEventListener('click',e=>{const c=e.target.closest('.rc');if(c)openApp(c.dataset.u)});
  /* เอียงการ์ดตามเมาส์ (เฉพาะคอมพิวเตอร์) */
  $('#grid').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||reduce)return;const c=e.target.closest('.card');if(!c)return;
@@ -1012,6 +1331,7 @@ function connNote(){
  note('ok',`<b>💾 บันทึกในเบราว์เซอร์เครื่องนี้</b>${appsSrc==='local'?'กำลังใช้รายการที่ปรับแต่งไว้ · บันทึกล่าสุด '+esc(fmtAt(appsAt)):'กำลังใช้รายการเริ่มต้น'} — เครื่องอื่นไม่เปลี่ยนตาม ใช้ ⬇ สำรองไฟล์ / ⬆ นำเข้าไฟล์ เพื่อคัดลอกรายการไปเครื่องอื่น`);
 }
 function openAdmin(){
+ pvHide(true);peek(null);
  $('#adm').hidden=false;document.body.classList.add('noscroll');
  draft=clone(ALL_APPS);setDirty(false);connNote();renderAdmin();
  setTimeout(()=>$('#admAdd').focus({preventScroll:true}),60);
