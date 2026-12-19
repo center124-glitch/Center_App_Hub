@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<!-- SBK Center Hub v33 — v33: หน้าเปิดระบบใหม่ (ประตูแสงเปิด, วงแหวนความคืบหน้ารอบโลโก้, ไอคอนแอปจริงโคจรรอบแล้วบินลงการ์ดของตัวเองตอนเข้า Hub, คลื่นวงแหวนตามรูเผยหน้า), ขนาดหน้าเปิดสมส่วนจอใหญ่;
+<!-- SBK Center Hub v37 — v37 (ต่อจาก v33): เพิ่มแอป "ประเมินทดลองงาน รปภ." (SBK-Guard-Probation) หมวด รปภ. & CCTV; จอ 1280 จัด 21 การ์ดเป็น 6-6-6-3 ชื่อแอปเต็ม;
+     แก้ค้างหน้าเปิดระบบ 0% + "เกิดข้อผิดพลาดบางอย่าง" เมื่อพื้นที่เก็บข้อมูลของเบราว์เซอร์เต็ม — แต่ละขั้นตอนเริ่มต้นแยกกันทำงาน
+     v33 — v33: หน้าเปิดระบบใหม่ (ประตูแสงเปิด, วงแหวนความคืบหน้ารอบโลโก้, ไอคอนแอปจริงโคจรรอบแล้วบินลงการ์ดของตัวเองตอนเข้า Hub, คลื่นวงแหวนตามรูเผยหน้า), ขนาดหน้าเปิดสมส่วนจอใหญ่;
      แถบหมวดแบบแคปซูลเลื่อน, สลับโหมดมืดแบบวงกลมขยายจากปุ่ม, เปิดแอปในหน้าขยายออกจากการ์ด, หัวเว็บไล่สีไหล
      v32 — v32: พรีวิวหน้าจอแอปจริงเมื่อวางเมาส์บนการ์ด/ปุ่ม 'ใช้ล่าสุด' (ปุ่ม 👁️ เปิด/ปิด), ไฟส่องตามเมาส์ + ขอบเรืองแสงหมุน + ลูกศรวิ่ง, วางเมาส์บนแท็บหมวดเพื่อไฮไลต์การ์ดในหมวด
      v31 — v31: การ์ดเตี้ยที่ชื่อยาว 2 บรรทัดไม่ทับคำอธิบายแล้ว; เพิ่มแอป "SBK CCTV Map" (App_CCTV_Map/#f1, หมวด รปภ. & CCTV) และ "LPR Repeat Analytics" (หมวด ลานจอด & ร้านค้า); ลิงก์แอปใส่ #hash/?query ต่อท้ายโฟลเดอร์ได้
@@ -433,6 +435,10 @@ body.noscroll #net{top:calc(66px + env(safe-area-inset-top,0px))}
  .grid.fit .lock{top:auto;bottom:calc(12px*var(--k,1));right:calc(14px*var(--k,1));font-size:calc(10.5px*var(--k,1));padding:calc(2px*var(--k,1)) calc(9px*var(--k,1))}
  .grid.fit .lock .lt{display:inline}
  .grid.fit.narrow .lock .lt{display:none}
+ /* v37: การ์ดแคบ (จอ 1280 กับ 21 แอป = 6 คอลัมน์) — ลดไอคอน/ขอบใน ให้ชื่อแอปมีที่พอ ไม่ถูกตัดเป็น … */
+ .grid.fit.narrow .card{padding:calc(10px*var(--k,1)) calc(11px*var(--k,1));column-gap:calc(8px*var(--k,1))}
+ .grid.fit.narrow .ic{font-size:calc(25px*var(--k,1))}
+ .grid.fit.narrow .card h3{font-size:calc(14px*var(--k,1));line-height:1.3}
 }
 /* การ์ดที่ต้องใช้รหัสผ่าน: เว้นที่ขวาของชื่อแอปให้ป้าย "🔒 รหัสผ่าน" ไม่ทับตัวอักษร (พบทับใน v23 ทุกขนาดจอ PC) */
 .card.locked h3{padding-right:78px}
@@ -616,7 +622,7 @@ body.noscroll #net{top:calc(66px + env(safe-area-inset-top,0px))}
  <div class="grid" id="grid"></div>
  <div class="empty" id="empty" hidden>🔎 ไม่พบแอปในหมวดนี้<br><button id="resetF">แสดงทั้งหมด</button></div>
 </main>
-<footer>SBK Center Hub v33 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ · วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่างแอป (👁️ เปิด/ปิด)</span><br><span class="srcinfo" id="srcInfo"></span></footer>
+<footer>SBK Center Hub v37 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ · วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่างแอป (👁️ เปิด/ปิด)</span><br><span class="srcinfo" id="srcInfo"></span></footer>
 
 <!-- ===== v27: เมนูแอดมิน ===== -->
 <div id="pv" aria-hidden="true"><div class="pvb"><div class="pvh"><span class="pi"></span><div class="pt"><b></b><small></small></div><span class="lv"><i></i>LIVE</span></div><div class="pvs" inert><div class="pvp"><div class="bi"></div><div class="bar"></div><div class="ld">กำลังโหลดตัวอย่าง…</div></div></div><div class="pvf"><span>🖱️ คลิกเพื่อเปิดแอป</span><span><kbd>Esc</kbd> ปิดพรีวิว</span></div></div></div>
@@ -696,6 +702,7 @@ const DEFAULT_APPS=[  /* รายการเริ่มต้น — ใช�
  {n:'SBK Fines สรุปยอดปรับ',d:'บันทึกและสรุปยอดปรับ/ชดใช้ค่าเสียหาย หมวด A-B-C แผนก รปภ. พร้อมรายงาน PDF/Excel',i:'💸',c:'s',u:'Security_Fines_A-B-C/',g:['#e11d48','#7c3aed']},
  {n:'SBK บันทึกเหตุการณ์ประจำวัน',d:'Daily Log บันทึกเหตุการณ์รายวัน ซิงก์ Google Sheets พร้อมรายงานสรุป A4 (PDF/JPEG)',i:'📒',c:'s',u:'SBK-Daily-Log/',g:['#16a34a','#0ea5e9']},
  {n:'SCI Dashboard ตรวจร้านค้า',d:'Store Checkpoint Inspection สรุปผลการตรวจจุดตรวจร้านค้า แผนกรักษาความปลอดภัย',i:'📋',c:'s',u:'SCI_Dashboard/',g:['#0d9488','#2563eb']},
+ {n:'ประเมินทดลองงาน รปภ.',d:'ประเมินผลการทดลองงานเจ้าหน้าที่รักษาความปลอดภัย แดชบอร์ดผลประเมิน เกณฑ์ และรายงาน A4',i:'🎖️',c:'s',u:'SBK-Guard-Probation/',g:['#1e40af','#9333ea']},
  {n:'Dashboard รถยนต์พนักงานร้านค้า',d:'สรุปยอดและตรวจสอบข้อมูลรถยนต์พนักงานร้านค้า',i:'🏪',c:'p',u:'SBK-Shop-Vehicle-Dashboard/',g:['#0891b2','#2563eb'],lock:1},
  {n:'Dashboard รถยนต์พนักงาน',d:'สรุปและตรวจสอบข้อมูลรถยนต์พนักงาน แยกตามแผนก',i:'🪪',c:'p',u:'SBK-Staff-Vehicle-Dashboard/',g:['#9333ea','#ec4899'],lock:1},
  {n:'Car Database Pro',d:'ฐานข้อมูลรถยนต์ในลานจอด',i:'🚗',c:'p',u:'Car_Dadabase_Pro/',g:['#16a34a','#84cc16']},
@@ -807,7 +814,7 @@ function render(){
 /* ===== v25: จัดการ์ดพอดีกรอบ =====
    ทำไมใช้ JS: จำนวนแอปเปลี่ยนตามหมวดที่เลือก/แอปที่เพิ่มในอนาคต และความสูงจอแต่ละเครื่องไม่เท่ากัน (ซูม 100/125/150%)
    CSS อย่างเดียวจึงเลือกคอลัมน์ที่ "ไม่เหลือช่องโหว่" และยืดให้เต็มความสูงที่เหลือไม่ได้ */
-const FIT={minW:900,minH:560,minRow:112,maxRow:200,minCol:180,ratio:2.4,bottom:44}; // minRow 112: ต่ำกว่านี้ข้อความในการ์ดถูกตัด → ยอมให้เลื่อนจอเล็กน้อยแทน
+const FIT={minW:900,minH:560,minRow:112,maxRow:200,minCol:165,ratio:2.4,bottom:44}; // minRow 112: ต่ำกว่านี้ข้อความในการ์ดถูกตัด → ยอมให้เลื่อนจอเล็กน้อยแทน
 let fitRaf=0;
 function scheduleFit(){cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fitGrid)}
 function fitGrid(){
@@ -1176,8 +1183,8 @@ function enter(){
  sp.classList.add('hide');
  document.body.classList.add('boot');setTimeout(()=>document.body.classList.remove('boot'),2400);
  // v33: การ์ดซ่อนไว้ (land) จนไอคอนจากวงโคจรบินมาถึง — วัดตำแหน่งการ์ดหลัง fitGrid จัดวางเสร็จ (2 เฟรม)
- lastKey='';landMode=!reduce;render();landMode=false;
- if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(flyToCards));
+ try{lastKey='';landMode=!reduce;render()}catch(e){reportError(e)}finally{landMode=false}
+ if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(()=>{try{flyToCards()}catch(e){document.querySelectorAll('#grid .card.land').forEach(c=>c.classList.remove('land'));$('#flyL').innerHTML=''}}));  // อนิเมชันพังก็ต้องเห็นการ์ด
  countUp($('#nApps'),APPS.length);countUp($('#nCats'),catCount());
  setTimeout(()=>sp.setAttribute('aria-hidden','true'),1000);
 }
@@ -1303,7 +1310,12 @@ function loadLocal(){
  const added=defaultList().filter(a=>!known.has(keyU(a.u))&&!have.has(keyU(a.u)));
  knownDefaults=[...new Set([...known,...defaultList().map(a=>keyU(a.u))])];
  setApps(list.concat(added),'local',c.at);
- if(added.length){saveLocal(ALL_APPS);console.info('เพิ่มแอปเริ่มต้นใหม่ให้อัตโนมัติ:',added.map(a=>a.n))}
+ if(added.length){
+  console.info('เพิ่มแอปเริ่มต้นใหม่ให้อัตโนมัติ:',added.map(a=>a.n));
+  /* v37: บันทึกไม่ได้ (พื้นที่เก็บข้อมูลของเบราว์เซอร์เต็ม — ไฟล์ HTML ที่เปิดจากเครื่องทุกไฟล์ใช้พื้นที่ร่วมกัน 5 MB)
+     ต้องไม่ทำให้หน้าเว็บค้าง — เดิมโยน error ตรงนี้ทำให้ค้างหน้าเปิดระบบ 0% · ใช้รายการในหน่วยความจำไปก่อน แล้วลองบันทึกใหม่ครั้งหน้า */
+  try{saveLocal(ALL_APPS)}catch(e){console.warn('บันทึกรายการแอปใหม่ไม่สำเร็จ (ใช้งานได้ตามปกติ):',e.message);storageFull=true}
+ }
  return true;
 }
 function saveLocal(list){
@@ -1321,7 +1333,7 @@ function clearLocal(){try{localStorage.removeItem(LS_APPS)}catch(e){}knownDefaul
 /* ===== 12. เมนูแอดมิน ===== */
 const PRESETS=[['#4f46e5','#06b6d4'],['#f59e0b','#ef4444'],['#2563eb','#7c3aed'],['#db2777','#f97316'],['#16a34a','#84cc16'],['#0891b2','#7c3aed'],['#9333ea','#ec4899'],['#10b981','#06b6d4'],['#ea580c','#f59e0b'],['#0ea5e9','#4f46e5'],['#64748b','#334155']];
 const catName=c=>(CATS.find(x=>x[0]===c)||['',''])[1];
-let draft=[],dirty=false,editIdx=-1,saving=false;
+let draft=[],dirty=false,editIdx=-1,saving=false,storageFull=false;
 const admOpen=()=>!$('#adm').hidden;
 const clone=l=>l.map(a=>({...a,g:[a.g[0],a.g[1]]}));
 function setDirty(v){dirty=v;$('#admSave').disabled=!v||saving;$('#admT').textContent='⚙️ จัดการแอป'+(v?' • ยังไม่บันทึก':'')}
@@ -1509,23 +1521,30 @@ function initAdmin(){
 
 /* ===== 10. เริ่มต้น ===== */
 function init(){
- embed=ls.get('hubEmbed')==='1';modeLabel();
- initTheme();startClock();
- loadLocal();booted=true;  // ใช้รายการที่ปรับแต่งไว้ในเครื่องนี้ (ถ้ามี) ไม่งั้นใช้ค่าเริ่มต้น
- setupIcons();render();renderRecent();handleEvents();initAdmin();updateSrcInfo();
+ /* v37: แยก try ทีละขั้น — ขั้นใดผิดพลาด (เช่น พื้นที่เก็บข้อมูลเต็ม/ข้อมูลเสีย) ขั้นอื่นยังทำงานต่อ และหน้าเปิดระบบต้องเข้า Hub ได้เสมอ */
+ const step=(name,fn)=>{try{return fn()}catch(e){console.error('[init] '+name,e);return undefined}};
+ step('mode',()=>{embed=ls.get('hubEmbed')==='1';modeLabel()});
+ step('theme',initTheme);step('clock',startClock);
+ step('loadLocal',loadLocal);booted=true;  // ใช้รายการที่ปรับแต่งไว้ในเครื่องนี้ (ถ้ามี) ไม่งั้นใช้ค่าเริ่มต้น
+ step('icons',setupIcons);step('render',render);step('recent',renderRecent);step('events',handleEvents);step('admin',initAdmin);step('src',updateSrcInfo);
  // แก้ไขจากอีกแท็บ/หน้าต่างของเครื่องเดียวกัน → อัปเดตตาม (ถ้ากำลังเปิดเมนูแอดมินอยู่ แจ้งเตือนแทนการแทนที่งานที่กำลังแก้)
  addEventListener('storage',e=>{if(e.key!==LS_APPS)return;
-  if(admOpen()){note('warn','<b>⚠️ มีการบันทึกรายการจากอีกแท็บ</b>ถ้ากด 💾 ตอนนี้ จะบันทึกทับรายการจากแท็บนั้น — กด ↶ ยกเลิกการแก้ไข เพื่อดูรายการล่าสุด');if(!dirty){loadLocal()||clearLocal();draft=clone(ALL_APPS);renderAdmin()}return}
-  if(!loadLocal())clearLocal()});
- sparkles();greet();setInterval(greet,60000);
- $('#net').classList.toggle('show',!navigator.onLine);
- try{initBg()}catch(e){console.warn('พื้นหลังอนิเมชันใช้ไม่ได้บนเครื่องนี้',e)}
+  try{
+   if(admOpen()){note('warn','<b>⚠️ มีการบันทึกรายการจากอีกแท็บ</b>ถ้ากด 💾 ตอนนี้ จะบันทึกทับรายการจากแท็บนั้น — กด ↶ ยกเลิกการแก้ไข เพื่อดูรายการล่าสุด');if(!dirty){loadLocal()||clearLocal();draft=clone(ALL_APPS);renderAdmin()}return}
+   if(!loadLocal())clearLocal();
+  }catch(err){console.warn('อัปเดตรายการจากอีกแท็บไม่สำเร็จ',err)}});
+ step('sparkles',()=>{sparkles();greet();setInterval(greet,60000)});
+ step('net',()=>$('#net').classList.toggle('show',!navigator.onLine));
+ step('bg',initBg);
  // เปิดด้วยลิงก์ตรง เช่น ...#CCTV-Database-V42 → เข้าแอปนั้นในหน้านี้ทันที ข้าม Splash
- const u=hashU();
+ const u=step('hash',hashU)||'';
  if(u&&byU(u)){entered=true;$('#splash').classList.add('hide');$('#splash').hidden=true; /* ลิงก์ตรงเข้าแอป: ซ่อนหน้าเปิดระบบทันที ไม่เล่นอนิเมชันทับแอป */$('#nApps').textContent=APPS.length;$('#nCats').textContent=catCount();openApp(u,false)}
  else{if(u){toast('ไม่พบแอปตามลิงก์ที่เปิด','err');history.replaceState(null,'',location.pathname+location.search)}startSplash()}
+ if(storageFull)setTimeout(()=>toast('พื้นที่เก็บข้อมูลของเบราว์เซอร์เต็ม — แอปใหม่แสดงแล้ว แต่ยังบันทึกรายการไม่ได้ (ใช้งานได้ตามปกติ)','err',6000),SPLASH_MS+2200);
 }
-try{init()}catch(e){reportError(e)}
+try{init()}catch(e){reportError(e);
+ // สำรองสุดท้าย: ถ้ายังค้างหน้าเปิดระบบ ให้เข้า Hub ได้เมื่อแตะ/ครบเวลา
+ try{if(!entered){$('#splash').addEventListener('click',()=>{try{enter()}catch(_){$('#splash').hidden=true}});setTimeout(()=>{try{enter()}catch(_){$('#splash').hidden=true}},SPLASH_MS+400)}}catch(_){}}
 </script>
 </body>
 </html>
