@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<!-- SBK Center Hub v37 — v37 (ต่อจาก v33): เพิ่มแอป "ประเมินทดลองงาน รปภ." (SBK-Guard-Probation) หมวด รปภ. & CCTV; จอ 1280 จัด 21 การ์ดเป็น 6-6-6-3 ชื่อแอปเต็ม;
+<!-- SBK Center Hub v40 — v40 (ต่อจาก v37 — ไม่ใช้ธีมกระจกของ v38/v39): การ์ดสีไล่ทึบเพิ่มมิติ (ไฮไลต์ ขอบขาว เงาสีประจำแอป), ไอคอนในชิปกระจกขาว, ตัวหนังสืออ่านง่ายขึ้น (ชื่อ Prompt / คำอธิบาย Sarabun) และปุ่มเปิดแอปใหม่
+     v37 — v37 (ต่อจาก v33): เพิ่มแอป "ประเมินทดลองงาน รปภ." (SBK-Guard-Probation) หมวด รปภ. & CCTV; จอ 1280 จัด 21 การ์ดเป็น 6-6-6-3 ชื่อแอปเต็ม;
      แก้ค้างหน้าเปิดระบบ 0% + "เกิดข้อผิดพลาดบางอย่าง" เมื่อพื้นที่เก็บข้อมูลของเบราว์เซอร์เต็ม — แต่ละขั้นตอนเริ่มต้นแยกกันทำงาน
      v33 — v33: หน้าเปิดระบบใหม่ (ประตูแสงเปิด, วงแหวนความคืบหน้ารอบโลโก้, ไอคอนแอปจริงโคจรรอบแล้วบินลงการ์ดของตัวเองตอนเข้า Hub, คลื่นวงแหวนตามรูเผยหน้า), ขนาดหน้าเปิดสมส่วนจอใหญ่;
      แถบหมวดแบบแคปซูลเลื่อน, สลับโหมดมืดแบบวงกลมขยายจากปุ่ม, เปิดแอปในหน้าขยายออกจากการ์ด, หัวเว็บไล่สีไหล
@@ -533,6 +534,35 @@ body.noscroll #net{top:calc(66px + env(safe-area-inset-top,0px))}
  .abar .abtn:not(.pri) .lbl{display:none} /* แถบบนเหลือไอคอน ยกเว้นปุ่มบันทึก — ปุ่มเครื่องมือยังมีข้อความ ใช้ง่ายบนมือถือ */
  .atools .abtn{flex:1 1 auto;justify-content:center;font-size:13px;padding:8px 10px}
 }
+
+/* ===== v40: ขัดเกลาการ์ดแบบ v37 (พื้นไล่สีทึบ) ให้สวยและอ่านง่ายขึ้น =====
+   - แสงไฮไลต์บนซ้าย + ขอบขาวบาง + เงาสีประจำแอป → การ์ดมีมิติ ไม่แบน
+   - ไอคอนอยู่ใน "ชิปกระจกขาว" โดดเด่นบนทุกสี
+   - ตัวหนังสือ: ชื่อแอป Prompt 600 / คำอธิบาย Sarabun (อ่านง่ายกว่าในขนาดเล็ก) ขาวนวล มีเงาบางกันจมบนสีอ่อน */
+.card{--c1:#6366f1;--c2:#ec4899;border:1px solid rgba(255,255,255,.28);
+ box-shadow:0 12px 26px -10px var(--glow,rgba(0,0,0,.3)),0 2px 6px rgba(15,10,40,.10),inset 0 1px 0 rgba(255,255,255,.35)}
+.card .hl{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.26),transparent 55%),linear-gradient(to top,rgba(0,0,0,.10),transparent 45%)}
+.card::after{background:rgba(255,255,255,.13);box-shadow:0 0 0 18px rgba(255,255,255,.05)}
+/* ชิปไอคอน */
+.card .ic{display:grid;place-items:center;width:1.8em;height:1.8em;border-radius:30%;line-height:1;font-size:24px;
+ background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 14px -6px rgba(0,0,0,.35);
+ -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media(min-width:900px){.card .ic{font-size:20px}}
+@media(min-width:1360px){.card .ic{font-size:22px}}
+.grid.fit .card .ic{font-size:calc(26px*var(--k,1))}
+.grid.fit.narrow .card .ic{font-size:calc(20px*var(--k,1))}
+@media(max-width:599px){.card .ic{font-size:21px}.go{justify-self:start}}
+/* ตัวหนังสือ */
+.card h3{font-family:'Prompt',sans-serif;font-weight:600;letter-spacing:.15px;line-height:1.32;text-shadow:0 1px 2px rgba(0,0,0,.22)}
+.card p{font-family:'Sarabun','Prompt',sans-serif;font-weight:400;color:rgba(255,255,255,.93);opacity:1;line-height:1.45;text-shadow:0 1px 1px rgba(0,0,0,.18)}
+.grid.fit .card h3{font-size:calc(16.5px*var(--k,1))}
+.grid.fit.narrow .card h3{font-size:calc(14.5px*var(--k,1))}
+.grid.fit .card p{font-size:calc(13px*var(--k,1))}
+/* ปุ่มเปิดแอป */
+.go,.card:hover .go{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);font-weight:500;letter-spacing:.2px}
+@media(hover:hover){.card:hover .go{background:#fff;color:var(--c1);border-color:#fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.3)}}
+.lock{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3)}
 </style>
 </head>
 <body>
@@ -622,7 +652,7 @@ body.noscroll #net{top:calc(66px + env(safe-area-inset-top,0px))}
  <div class="grid" id="grid"></div>
  <div class="empty" id="empty" hidden>🔎 ไม่พบแอปในหมวดนี้<br><button id="resetF">แสดงทั้งหมด</button></div>
 </main>
-<footer>SBK Center Hub v37 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ · วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่างแอป (👁️ เปิด/ปิด)</span><br><span class="srcinfo" id="srcInfo"></span></footer>
+<footer>SBK Center Hub v40 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ · วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่างแอป (👁️ เปิด/ปิด)</span><br><span class="srcinfo" id="srcInfo"></span></footer>
 
 <!-- ===== v27: เมนูแอดมิน ===== -->
 <div id="pv" aria-hidden="true"><div class="pvb"><div class="pvh"><span class="pi"></span><div class="pt"><b></b><small></small></div><span class="lv"><i></i>LIVE</span></div><div class="pvs" inert><div class="pvp"><div class="bi"></div><div class="bar"></div><div class="ld">กำลังโหลดตัวอย่าง…</div></div></div><div class="pvf"><span>🖱️ คลิกเพื่อเปิดแอป</span><span><kbd>Esc</kbd> ปิดพรีวิว</span></div></div></div>
@@ -802,9 +832,9 @@ function render(){
  if(cat!=='all'&&!APPS.some(a=>a.c===cat))cat='all';
  const list=APPS.filter(a=>cat==='all'||a.c===cat);
  const key=cat+'|'+list.map(a=>a.u).join(),an=key!==lastKey;lastKey=key; // เล่นอนิเมชันเฉพาะตอนผลลัพธ์เปลี่ยน
- $('#grid').innerHTML=list.map((a,x)=>`<button type="button" class="card${landMode?' land':an?' anim':''}${a.lock?' locked':''}" style="background:linear-gradient(135deg,${a.g[0]},${a.g[1]});--glow:${a.g[0]}aa;animation-delay:${x*60}ms" data-u="${esc(a.u)}" data-c="${a.c}" aria-label="เปิด ${esc(a.n)}">
+ $('#grid').innerHTML=list.map((a,x)=>`<button type="button" class="card${landMode?' land':an?' anim':''}${a.lock?' locked':''}" style="background:linear-gradient(135deg,${a.g[0]},${a.g[1]});--c1:${a.g[0]};--c2:${a.g[1]};--glow:${a.g[0]}aa;animation-delay:${x*60}ms" data-u="${esc(a.u)}" data-c="${a.c}" aria-label="เปิด ${esc(a.n)}">
   ${a.lock?'<span class="lock" title="ต้องใช้รหัสผ่านเจ้าหน้าที่">🔒<span class="lt"> รหัสผ่าน</span></span>':''}
-  <div class="ic" aria-hidden="true" style="animation-delay:-${(x*0.45).toFixed(2)}s">${esc(a.i)}</div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><span class="go">เปิดแอป <span class="garr">→</span></span><i class="spot" aria-hidden="true"></i><i class="rim" aria-hidden="true"></i></button>`).join('');
+  <div class="ic" aria-hidden="true" style="animation-delay:-${(x*0.45).toFixed(2)}s">${esc(a.i)}</div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><span class="go">เปิดแอป <span class="garr">→</span></span><i class="hl" aria-hidden="true"></i><i class="spot" aria-hidden="true"></i><i class="rim" aria-hidden="true"></i></button>`).join('');
  $('#empty').hidden=list.length>0;
  if(cat!=='all'&&!APPS.some(a=>a.c===cat))cat='all'; // หมวดที่ถูกลบแอปหมดแล้ว → กลับไปหมวดทั้งหมด
  $('#tabs').innerHTML=CATS.filter(c=>c[0]==='all'||APPS.some(a=>a.c===c[0])).map(c=>`<button type="button" role="tab" aria-selected="${c[0]===cat}" class="tab ${c[0]===cat?'on':''}" data-c="${c[0]}">${esc(c[1])}<span class="n">${c[0]==='all'?APPS.length:APPS.filter(a=>a.c===c[0]).length}</span></button>`).join('');
