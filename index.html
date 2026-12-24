@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<!-- SBK Center Hub v40 — v40 (ต่อจาก v37 — ไม่ใช้ธีมกระจกของ v38/v39): การ์ดสีไล่ทึบเพิ่มมิติ (ไฮไลต์ ขอบขาว เงาสีประจำแอป), ไอคอนในชิปกระจกขาว, ตัวหนังสืออ่านง่ายขึ้น (ชื่อ Prompt / คำอธิบาย Sarabun) และปุ่มเปิดแอปใหม่
+<!-- SBK Center Hub v41 — v41: พื้นหลังเคลื่อนไหวแบบสบายตา (ลูกแสงพาสเทล ริบบิ้นออโรรา ตารางจุด คลื่นด้านล่าง) หยุดเองเมื่อมองไม่เห็น, เครือข่ายจุดช้าลง/จางลง 30fps,
+     จอ 1366×657 แสดงครบไม่ต้องเลื่อน
+     v40 — v40 (ต่อจาก v37 — ไม่ใช้ธีมกระจกของ v38/v39): การ์ดสีไล่ทึบเพิ่มมิติ (ไฮไลต์ ขอบขาว เงาสีประจำแอป), ไอคอนในชิปกระจกขาว, ตัวหนังสืออ่านง่ายขึ้น (ชื่อ Prompt / คำอธิบาย Sarabun) และปุ่มเปิดแอปใหม่
      v37 — v37 (ต่อจาก v33): เพิ่มแอป "ประเมินทดลองงาน รปภ." (SBK-Guard-Probation) หมวด รปภ. & CCTV; จอ 1280 จัด 21 การ์ดเป็น 6-6-6-3 ชื่อแอปเต็ม;
      แก้ค้างหน้าเปิดระบบ 0% + "เกิดข้อผิดพลาดบางอย่าง" เมื่อพื้นที่เก็บข้อมูลของเบราว์เซอร์เต็ม — แต่ละขั้นตอนเริ่มต้นแยกกันทำงาน
      v33 — v33: หน้าเปิดระบบใหม่ (ประตูแสงเปิด, วงแหวนความคืบหน้ารอบโลโก้, ไอคอนแอปจริงโคจรรอบแล้วบินลงการ์ดของตัวเองตอนเข้า Hub, คลื่นวงแหวนตามรูเผยหน้า), ขนาดหน้าเปิดสมส่วนจอใหญ่;
@@ -563,10 +565,53 @@ body.noscroll #net{top:calc(66px + env(safe-area-inset-top,0px))}
 .go,.card:hover .go{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);font-weight:500;letter-spacing:.2px}
 @media(hover:hover){.card:hover .go{background:#fff;color:var(--c1);border-color:#fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.3)}}
 .lock{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3)}
+
+/* ===== v41: พื้นหลังเคลื่อนไหวแบบสบายตา =====
+   ชั้น (ล่าง→บน): ลูกแสงสีพาสเทลลอยช้า 4 ดวง → ริบบิ้นแสงออโรรา 2 เส้น → ตารางจุดจางๆ → คลื่นด้านล่าง 3 ชั้น → เครือข่ายจุด (canvas)
+   ทำไมสบายตา: ความเร็วช้ามาก (รอบละ 30–60 วินาที), สีโปร่ง 20–40%, เคลื่อนด้วย transform อย่างเดียว (ใช้การ์ดจอ ไม่กินแรงเครื่อง)
+   หยุดเองเมื่อ: ยังอยู่หน้าเปิดระบบ, เปิดแอปในหน้านี้อยู่, ตั้งค่าเครื่องให้ลดการเคลื่อนไหว */
+#aur{display:none}
+#bgfx{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:var(--bg)}
+#bgfx i,#bgfx svg{position:absolute;display:block;will-change:transform}
+#bgfx .orb{width:62vmax;height:62vmax;border-radius:50%;opacity:var(--oo,.42)}
+#bgfx .o1{left:-18vmax;top:-22vmax;background:radial-gradient(circle,#818cf8 0,rgba(129,140,248,0) 64%);animation:bfA 38s ease-in-out infinite alternate}
+#bgfx .o2{right:-20vmax;top:-12vmax;background:radial-gradient(circle,#f472b6 0,rgba(244,114,182,0) 64%);animation:bfB 46s ease-in-out infinite alternate}
+#bgfx .o3{left:20vw;bottom:-34vmax;background:radial-gradient(circle,#22d3ee 0,rgba(34,211,238,0) 64%);animation:bfC 52s ease-in-out infinite alternate}
+#bgfx .o4{right:-10vmax;bottom:-26vmax;width:48vmax;height:48vmax;background:radial-gradient(circle,#fbbf24 0,rgba(251,191,36,0) 64%);opacity:calc(var(--oo,.42)*.8);animation:bfD 34s ease-in-out infinite alternate}
+@keyframes bfA{to{transform:translate(18vw,14vh) scale(1.15)}}
+@keyframes bfB{to{transform:translate(-16vw,20vh) scale(.9)}}
+@keyframes bfC{to{transform:translate(22vw,-12vh) scale(1.12)}}
+@keyframes bfD{to{transform:translate(-24vw,-16vh) scale(1.2)}}
+/* ริบบิ้นแสงออโรรา — แถบโปร่งเอียงเลื่อนช้า */
+#bgfx .ribbon{left:-30vw;width:160vw;height:34vh;border-radius:50%;opacity:var(--ro,.35);transform-origin:50% 50%}
+#bgfx .r1{top:2vh;background:radial-gradient(50% 50% at 50% 50%,rgba(167,139,250,.55),rgba(167,139,250,0) 70%);animation:bfR1 44s ease-in-out infinite alternate}
+#bgfx .r2{top:38vh;height:28vh;background:radial-gradient(50% 50% at 50% 50%,rgba(56,189,248,.45),rgba(56,189,248,0) 70%);animation:bfR2 58s ease-in-out infinite alternate}
+@keyframes bfR1{from{transform:rotate(-9deg) translateX(-6vw)}to{transform:rotate(-4deg) translateX(8vw) scaleY(1.25)}}
+@keyframes bfR2{from{transform:rotate(7deg) translateX(7vw) scaleY(.9)}to{transform:rotate(3deg) translateX(-8vw) scaleY(1.2)}}
+/* ตารางจุดจาง ๆ (ห้องควบคุม) — เลื่อนช้า จางที่ขอบ */
+#bgfx .dots{inset:-60px;background-image:radial-gradient(rgba(79,70,229,.16) 1.2px,transparent 1.6px);background-size:30px 30px;
+ -webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 45%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 75% 65% at 50% 45%,#000 30%,transparent 85%);animation:bfDots 60s linear infinite}
+@keyframes bfDots{to{transform:translate(30px,30px)}}
+/* คลื่นด้านล่าง 3 ชั้น — กว้าง 2 เท่าจอ เลื่อนครึ่งหนึ่งแล้ววนซ้ำต่อเนื่องไม่มีรอยต่อ */
+#bgfx .waves{left:0;bottom:0;width:200vw;height:min(22vh,190px)}
+#bgfx .waves path{transform-box:fill-box}
+#bgfx .w1{fill:rgba(129,140,248,.10);animation:bfW 36s linear infinite}
+#bgfx .w2{fill:rgba(236,72,153,.08);animation:bfW 52s linear infinite reverse}
+#bgfx .w3{fill:rgba(34,211,238,.09);animation:bfW 70s linear infinite}
+@keyframes bfW{to{transform:translateX(-50%)}}
+/* โหมดมืด: เข้มขึ้นเล็กน้อยให้มีมิติ */
+:root[data-theme="dark"] #bgfx{--oo:.38;--ro:.32}
+:root[data-theme="dark"] #bgfx .w1{fill:rgba(129,140,248,.16)}:root[data-theme="dark"] #bgfx .w2{fill:rgba(236,72,153,.12)}:root[data-theme="dark"] #bgfx .w3{fill:rgba(34,211,238,.13)}
+:root[data-theme="dark"] #bgfx .dots{background-image:radial-gradient(rgba(167,139,250,.16) 1.2px,transparent 1.6px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #bgfx{--oo:.38;--ro:.32}}
+/* หยุดอนิเมชันพื้นหลังเมื่อมองไม่เห็น (หน้าเปิดระบบบังอยู่ / เปิดแอปในหน้า / แท็บซ่อน) ประหยัดแรงเครื่อง */
+body:not(.in) #bgfx *,body.noscroll #bgfx *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#bgfx *{animation:none!important}}
+#bgc{opacity:.75}
 </style>
 </head>
 <body>
-<div id="aur"></div><canvas id="bgc" aria-hidden="true"></canvas>
+<div id="aur"></div><div id="bgfx" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i><i class="ribbon r1"></i><i class="ribbon r2"></i><i class="dots"></i><svg class="waves" viewBox="0 0 2880 200" preserveAspectRatio="none"><path class="w1" d="M0 110 C240 60 480 60 720 110 S1200 160 1440 110 S1920 60 2160 110 S2640 160 2880 110 V200 H0Z"/><path class="w2" d="M0 135 C300 95 420 175 720 135 S1140 95 1440 135 S1740 175 2160 135 S2580 95 2880 135 V200 H0Z"/><path class="w3" d="M0 160 C180 130 540 190 720 160 S1260 130 1440 160 S1980 190 2160 160 S2700 130 2880 160 V200 H0Z"/></svg></div><canvas id="bgc" aria-hidden="true"></canvas>
 
 <!-- โลโก้ v12 "C-Lens" — ตัว C (Center) โอบเลนส์กล้อง CCTV ที่มีเรดาร์กวาด + จุด LIVE สีแดงกะพริบ บนพื้นส้ม→ชมพูกุหลาบ
      ใช้ซ้ำทุกที่ด้วย <use> และใช้สร้างไอคอนติดตั้ง/favicon (data-bg = พื้นหลัง, data-frame = เส้นขอบที่ตัดออกในไอคอนติดตั้ง) -->
@@ -652,7 +697,7 @@ body.noscroll #net{top:calc(66px + env(safe-area-inset-top,0px))}
  <div class="grid" id="grid"></div>
  <div class="empty" id="empty" hidden>🔎 ไม่พบแอปในหมวดนี้<br><button id="resetF">แสดงทั้งหมด</button></div>
 </main>
-<footer>SBK Center Hub v40 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ · วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่างแอป (👁️ เปิด/ปิด)</span><br><span class="srcinfo" id="srcInfo"></span></footer>
+<footer>SBK Center Hub v41 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ · วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่างแอป (👁️ เปิด/ปิด)</span><br><span class="srcinfo" id="srcInfo"></span></footer>
 
 <!-- ===== v27: เมนูแอดมิน ===== -->
 <div id="pv" aria-hidden="true"><div class="pvb"><div class="pvh"><span class="pi"></span><div class="pt"><b></b><small></small></div><span class="lv"><i></i>LIVE</span></div><div class="pvs" inert><div class="pvp"><div class="bi"></div><div class="bar"></div><div class="ld">กำลังโหลดตัวอย่าง…</div></div></div><div class="pvf"><span>🖱️ คลิกเพื่อเปิดแอป</span><span><kbd>Esc</kbd> ปิดพรีวิว</span></div></div></div>
@@ -844,7 +889,7 @@ function render(){
 /* ===== v25: จัดการ์ดพอดีกรอบ =====
    ทำไมใช้ JS: จำนวนแอปเปลี่ยนตามหมวดที่เลือก/แอปที่เพิ่มในอนาคต และความสูงจอแต่ละเครื่องไม่เท่ากัน (ซูม 100/125/150%)
    CSS อย่างเดียวจึงเลือกคอลัมน์ที่ "ไม่เหลือช่องโหว่" และยืดให้เต็มความสูงที่เหลือไม่ได้ */
-const FIT={minW:900,minH:560,minRow:112,maxRow:200,minCol:165,ratio:2.4,bottom:44}; // minRow 112: ต่ำกว่านี้ข้อความในการ์ดถูกตัด → ยอมให้เลื่อนจอเล็กน้อยแทน
+const FIT={minW:900,minH:560,minRow:100,maxRow:200,minCol:165,ratio:2.4,bottom:44}; // minRow 112: ต่ำกว่านี้ข้อความในการ์ดถูกตัด → ยอมให้เลื่อนจอเล็กน้อยแทน
 let fitRaf=0;
 function scheduleFit(){cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fitGrid)}
 function fitGrid(){
@@ -1108,15 +1153,15 @@ addEventListener('resize',()=>{tabPrev=null;moveTabInd()});
 function initBg(){
  const cv=$('#bgc'),x=cv.getContext&&cv.getContext('2d'),sp=$('#splash'),vw=$('#viewer');if(!x)return;
  const COL=['#22d3ee','#fde047','#4ade80','#f472b6','#fb923c','#a78bfa'];
- let W,H,D,N=[],mx=null,my=null;
+ let W,H,D,N=[],mx=null,my=null,lastT=0;
  function size(){
   D=Math.min(window.devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);x.setTransform(D,0,0,D,0,0);
-  const n=Math.min(W<600?32:70,Math.round(W*H/15000));
-  while(N.length<n)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:1.8+Math.random()*2.6,c:COL[N.length%6]});
+  const n=Math.min(W<600?26:52,Math.round(W*H/20000));   // v41: จุดน้อยลง ดูโปร่งสบายตา
+  while(N.length<n)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:1.8+Math.random()*2.6,c:COL[N.length%6]});
   N.length=n;N.forEach(p=>{p.x=Math.min(p.x,W);p.y=Math.min(p.y,H)});
  }
  function draw(move){
-  const dark=document.documentElement.dataset.theme==='dark',L=dark?'167,139,250':'79,70,229',K=dark?.55:.42;
+  const dark=document.documentElement.dataset.theme==='dark',L=dark?'167,139,250':'79,70,229',K=dark?.38:.26;
   x.clearRect(0,0,W,H);
   if(move)N.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1});
   x.lineWidth=1;
@@ -1134,8 +1179,9 @@ function initBg(){
  }
  function frame(){
   try{
-   /* หยุดวาดเมื่อซ่อนแท็บ หรือมีหน้าอื่นบังอยู่ เพื่อประหยัดแบตเตอรี่ */
-   if(!(document.hidden||!sp.classList.contains('hide')||vw.classList.contains('on')))draw(true);
+   /* หยุดวาดเมื่อซ่อนแท็บ หรือมีหน้าอื่นบังอยู่ เพื่อประหยัดแบตเตอรี่ · v41: วาด ~30 ครั้ง/วินาที พอสำหรับการเคลื่อนที่ช้า ลดภาระเครื่องครึ่งหนึ่ง */
+   const t=performance.now();
+   if(t-lastT>=32&&!(document.hidden||!sp.classList.contains('hide')||vw.classList.contains('on'))){lastT=t;draw(true)}
   }catch(e){reportError(e);return}
   requestAnimationFrame(frame);
  }
@@ -1211,7 +1257,7 @@ function enter(){
  if(lg){const r=lg.getBoundingClientRect();if(r.width){sp.style.setProperty('--cx',(r.left+r.width/2)+'px');sp.style.setProperty('--cy',(r.top+r.height/2)+'px')}} // เจาะวงกลมออกจากกลางโลโก้พอดีทุกขนาดจอ
  if(orb&&!reduce){const F=$('#flyL');orb.els.forEach(o=>{o.e.style.zIndex='';o.e.style.filter='';F.appendChild(o.e)})}  // ย้ายไอคอนออกจาก splash ก่อนเจาะรู จะได้บินต่อได้
  sp.classList.add('hide');
- document.body.classList.add('boot');setTimeout(()=>document.body.classList.remove('boot'),2400);
+ document.body.classList.add('in','boot');setTimeout(()=>document.body.classList.remove('boot'),2400);
  // v33: การ์ดซ่อนไว้ (land) จนไอคอนจากวงโคจรบินมาถึง — วัดตำแหน่งการ์ดหลัง fitGrid จัดวางเสร็จ (2 เฟรม)
  try{lastKey='';landMode=!reduce;render()}catch(e){reportError(e)}finally{landMode=false}
  if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(()=>{try{flyToCards()}catch(e){document.querySelectorAll('#grid .card.land').forEach(c=>c.classList.remove('land'));$('#flyL').innerHTML=''}}));  // อนิเมชันพังก็ต้องเห็นการ์ด
@@ -1568,7 +1614,7 @@ function init(){
  step('bg',initBg);
  // เปิดด้วยลิงก์ตรง เช่น ...#CCTV-Database-V42 → เข้าแอปนั้นในหน้านี้ทันที ข้าม Splash
  const u=step('hash',hashU)||'';
- if(u&&byU(u)){entered=true;$('#splash').classList.add('hide');$('#splash').hidden=true; /* ลิงก์ตรงเข้าแอป: ซ่อนหน้าเปิดระบบทันที ไม่เล่นอนิเมชันทับแอป */$('#nApps').textContent=APPS.length;$('#nCats').textContent=catCount();openApp(u,false)}
+ if(u&&byU(u)){entered=true;document.body.classList.add('in');$('#splash').classList.add('hide');$('#splash').hidden=true; /* ลิงก์ตรงเข้าแอป: ซ่อนหน้าเปิดระบบทันที ไม่เล่นอนิเมชันทับแอป */$('#nApps').textContent=APPS.length;$('#nCats').textContent=catCount();openApp(u,false)}
  else{if(u){toast('ไม่พบแอปตามลิงก์ที่เปิด','err');history.replaceState(null,'',location.pathname+location.search)}startSplash()}
  if(storageFull)setTimeout(()=>toast('พื้นที่เก็บข้อมูลของเบราว์เซอร์เต็ม — แอปใหม่แสดงแล้ว แต่ยังบันทึกรายการไม่ได้ (ใช้งานได้ตามปกติ)','err',6000),SPLASH_MS+2200);
 }
