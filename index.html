@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<!-- SBK Center Hub v45 — v45: ภาพอาคารเลื่อนขึ้นมาจากขอบล่าง (แทนการเริ่มเต็มจอแล้วเลื่อนลง) ไฟติดระหว่างขึ้น มีแสงขอบฟ้าขึ้นตามหลังอาคาร และซูมเข้าช้าๆ; เข้าระบบเร็วขึ้น ~0.6 วิ
+<!-- SBK Center Hub v46 — v46: พักหน้าจออัตโนมัติเมื่อไม่มีการใช้งาน (ค่าเริ่มต้น 4 นาที เลือก 3/4/5 นาที หรือปิด ได้ในเมนู ⚙️) — แสดงอาคาร + นาฬิกาสด
+     แตะ/ขยับเมาส์/กดปุ่มเพื่อกลับ; ไม่พักขณะเปิดแอปในหน้าต่าง หรือเปิดเมนู ⚙️ อยู่
+     v45 — v45: ภาพอาคารเลื่อนขึ้นมาจากขอบล่าง (แทนการเริ่มเต็มจอแล้วเลื่อนลง) ไฟติดระหว่างขึ้น มีแสงขอบฟ้าขึ้นตามหลังอาคาร และซูมเข้าช้าๆ; เข้าระบบเร็วขึ้น ~0.6 วิ
      v44 — v44: หน้าก่อนเข้าระบบใหม่ สไตล์เดียวกับ MAIN MENU 2027 — ภาพอาคาร Seacon Bangkae (ตัดท้องฟ้าออก ฝังในไฟล์) เปิดไฟทีละจังหวะแล้วกล้องเลื่อนขึ้น,
      พื้นหลังไล่สีน้ำเงิน-ม่วง-ส้ม ม่านแสงออโรรา ดาว ไฟส่องฟ้า ละอองสีรวมตัวเป็นโลโก้
      v43 — v43 (ต่อจาก v41 — วิธีเปิดแอปแบบเดิม ไม่ใช้เต็มจอของ v42): เพิ่มแอป "Incident Accident Command Center"; เอฟเฟกต์ตอนกดเปิดแอป (วงสีประจำแอปขยายจากการ์ด ไอคอนเด้ง แถบโหลด),
@@ -228,6 +230,17 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 .hint{margin-top:4px;color:rgba(255,255,255,.85);animation-delay:1.6s,2.2s}
 .scr.hide #city{animation:ctMove 1.9s cubic-bezier(.16,.84,.28,1) .15s both,ctDrift 5s ease-out .6s both,ctOut .95s cubic-bezier(.6,0,.3,1) forwards}
 @keyframes ctOut{to{transform:scale(1.14) translateY(5%)}}
+/* ===== v46: พักหน้าจอ — ใช้ฉากเดียวกับหน้าเปิดระบบ แต่เปลี่ยนแถบโหลดเป็นข้อความ และขยายนาฬิกา ===== */
+.idmsg{display:none;font-size:clamp(13px,1.8vh,16px);font-weight:500;line-height:1.5;color:#fff}
+.scr.idle .sboot>*:not(.idmsg),.scr.idle .hint{display:none}.scr.idle .idmsg{display:block}
+.scr.idle .dt .t{font-size:clamp(28px,min(11vw,7.4vh),70px)}
+/* ขยับเนื้อหาทีละไม่กี่พิกเซลทุก 30 วินาที กันภาพค้างบนจอที่เปิดทั้งวัน */
+.scr.idle .lgw,.scr.idle .stitle,.scr.idle .sub,.scr.idle .dt{translate:var(--ix,0) var(--iy,0);transition:translate 4s ease-in-out}
+.scr.idle:not(.hide) #city{animation:ctMove 1.9s cubic-bezier(.16,.84,.28,1) .15s both,ctDrift 5s ease-out .6s both,ctBreath 16s ease-in-out 5.6s infinite alternate}
+@keyframes ctBreath{to{translate:0 1.4vh}}
+.aidle{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:14px}
+.aidle b{font-weight:600}.aidle small{flex:1 1 220px;color:var(--muted);font-size:12.5px;line-height:1.5}
+.aidle select{font:inherit;font-weight:600;min-height:40px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--text)}
 @media(max-height:560px){.scr{padding-top:calc(env(safe-area-inset-top,0px) + 1.4vh)}.lgw{width:min(19vh,90px)}.sboot{padding:6px 14px}.sboot .bmeta{margin-top:2px}.bsteps{display:none}}
 @media(max-width:380px){.bs{font-size:11px;gap:4px}}
 @media(prefers-reduced-motion:reduce){.scr *,.scr *::before{animation-delay:0s!important}#city .shine,#city .glow{display:none}}
@@ -750,6 +763,7 @@ body:not(.in) #bgfx *,body.noscroll #bgfx *{animation-play-state:paused}
   <div class="sub">ศูนย์รวมระบบปฏิบัติการ ห้อง Center · Seacon Bangkae</div>
   <div class="dt"><div class="d" data-d></div><div class="t" data-t></div></div>
   <div class="sboot" aria-hidden="true">
+   <div class="idmsg">🌙 พักหน้าจอ · แตะหน้าจอ ขยับเมาส์ หรือกดปุ่มใดก็ได้ เพื่อกลับเข้าใช้งาน</div>
    <div class="bsteps"><span class="bs" data-s="0"><b></b>เชื่อมต่อระบบ</span><span class="bs" data-s="1"><b></b><span id="bsApps">โหลดรายการแอป</span></span><span class="bs" data-s="2"><b></b>พร้อมใช้งาน</span></div>
    <div class="bar"><i id="pg"></i></div>
    <div class="bmeta"><span id="bmsg">กำลังเริ่มต้นระบบ…</span><span id="pct">0%</span></div>
@@ -794,7 +808,7 @@ body:not(.in) #bgfx *,body.noscroll #bgfx *{animation-play-state:paused}
  <div class="grid" id="grid"></div>
  <div class="empty" id="empty" hidden>🔎 ไม่พบแอปในหมวดนี้<br><button id="resetF">แสดงทั้งหมด</button></div>
 </main>
-<footer>SBK Center Hub v45 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ · วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่างแอป (👁️ เปิด/ปิด)</span><br><span class="srcinfo" id="srcInfo"></span></footer>
+<footer>SBK Center Hub v46 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ · วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่างแอป (👁️ เปิด/ปิด)</span><br><span class="srcinfo" id="srcInfo"></span></footer>
 
 <!-- ===== v27: เมนูแอดมิน ===== -->
 <div id="pv" aria-hidden="true"><div class="pvb"><div class="pvh"><span class="pi"></span><div class="pt"><b></b><small></small></div><span class="lv"><i></i>LIVE</span></div><div class="pvs" inert><div class="pvp"><div class="bi"></div><div class="bar"></div><div class="ld">กำลังโหลดตัวอย่าง…</div></div></div><div class="pvf"><span>🖱️ คลิกเพื่อเปิดแอป</span><span><kbd>Esc</kbd> ปิดพรีวิว</span></div></div></div>
@@ -806,6 +820,9 @@ body:not(.in) #bgfx *,body.noscroll #bgfx *{animation-play-state:paused}
    <button class="abtn" id="admClose" aria-label="ปิดเมนูแอดมิน">✕</button></div>
   <div class="abody">
    <div id="admNote"></div>
+   <div class="aidle"><label for="idleSel"><b>🌙 พักหน้าจอเมื่อไม่ใช้งาน</b></label>
+    <select id="idleSel"><option value="3">3 นาที</option><option value="4">4 นาที</option><option value="5">5 นาที</option><option value="0">ปิด</option></select>
+    <small>บันทึกทันทีในเครื่องนี้ · ไม่พักขณะเปิดแอปในหน้าต่าง หรือเปิดเมนูนี้อยู่</small></div>
    <div class="atools">
     <span class="cnt" id="admCnt"></span>
     <button class="abtn" id="admReload" title="ยกเลิกการแก้ไขที่ยังไม่บันทึก กลับไปรายการที่บันทึกไว้">↶<span class="lbl"> ยกเลิกการแก้ไข</span></button>
@@ -1366,7 +1383,7 @@ function modeLabel(){$('#mode').innerHTML=embed?'📥<span class="lbl"> เป�
 /* เข้าสู่ Hub: เจาะรูวงกลมจากโลโก้ (CSS) แล้วเล่นอนิเมชันหัวเว็บ/การ์ด
    lastKey='' → render() ใส่ class anim ให้การ์ดใหม่ทั้งหมด การ์ดจึงไหลเข้าหลังจาก Splash หายไป (ไม่ได้เล่นซ่อนอยู่ใต้ Splash) */
 function enter(){
- if(entered)return;entered=true;
+ if(entered)return;entered=true;if(idle)idleEnd();
  const sp=$('#splash'),lg=sp.querySelector('.logo');
  if(lg){const r=lg.getBoundingClientRect();if(r.width){sp.style.setProperty('--cx',(r.left+r.width/2)+'px');sp.style.setProperty('--cy',(r.top+r.height/2)+'px')}} // เจาะวงกลมออกจากกลางโลโก้พอดีทุกขนาดจอ
  if(orb&&!reduce){const F=$('#flyL');orb.els.forEach(o=>{o.e.style.zIndex='';o.e.style.filter='';F.appendChild(o.e)})}  // ย้ายไอคอนออกจาก splash ก่อนเจาะรู จะได้บินต่อได้
@@ -1376,7 +1393,7 @@ function enter(){
  try{lastKey='';landMode=!reduce;render()}catch(e){reportError(e)}finally{landMode=false}
  if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(()=>{try{flyToCards()}catch(e){document.querySelectorAll('#grid .card.land').forEach(c=>c.classList.remove('land'));$('#flyL').innerHTML=''}}));  // อนิเมชันพังก็ต้องเห็นการ์ด
  countUp($('#nApps'),APPS.length);countUp($('#nCats'),catCount());
- setTimeout(()=>sp.setAttribute('aria-hidden','true'),1000);
+ setTimeout(()=>{if(entered)sp.setAttribute('aria-hidden','true')},1000);lastAct=Date.now();
 }
 /* ===== v44: ฉากหลังหน้าเปิดระบบ — ม่านแสงออโรรา ดาว ไฟส่องฟ้าจากหลังคา และละอองสีรวมตัวเป็นโลโก้ =====
    วาดบน canvas หลังตัวอาคาร (ภาพตัดท้องฟ้าออกแล้ว) จึงเห็นแสงลอดหลังอาคารจริง · หยุดเองหลังเข้า Hub */
@@ -1411,17 +1428,63 @@ function splashFx(){
    const q=(t-1.15)/1.1;if(q>0&&q<1){x.globalAlpha=(1-q)*.8;x.strokeStyle='#ffd9a0';x.lineWidth=5*(1-q)+.5;x.beginPath();x.arc(X,Y,m.width*(.4+q*2.2),0,6.283);x.stroke()}}
   x.globalAlpha=1;
  }
- const rs=()=>{size();if(reduce)scene(3.5)};addEventListener('resize',rs);
+ const rs=()=>{size();if(reduce)scene(3.5)};if(splashFx.rs)removeEventListener('resize',splashFx.rs);splashFx.rs=rs;addEventListener('resize',rs);
  if(reduce){scene(3.5);return}
  let endT=0,fc=0,lite=false;(function f(){
   const n=performance.now();
   // เครื่องช้า (ต่ำกว่า ~25 ภาพ/วินาที): ตัดแสงวิ่งบนอาคาร และวาดฉากหลัง 1 ใน 3 เฟรม ให้ส่วนอื่นยังลื่น
   if(++fc===12&&n-t0>480){lite=true;city.classList.add('lite')}
-  if(lite&&fc%3&&!(entered&&!endT)){requestAnimationFrame(f);return}
+  if((lite&&fc%3||idle&&fc%2)&&!(entered&&!endT)){requestAnimationFrame(f);return}
 if(entered&&!endT)endT=n;
   if(endT&&n-endT>1000){removeEventListener('resize',rs);cv.width=cv.height=0;return}   // คืนหน่วยความจำเมื่อเข้า Hub แล้ว
   try{scene((n-t0)/1000)}catch(e){console.warn('ฉากหลังหน้าเปิดระบบใช้ไม่ได้',e);return}
   requestAnimationFrame(f)})();
+}
+/* ===== v46: พักหน้าจออัตโนมัติ =====
+   ใช้เวลาจริง (Date.now) เทียบกับการใช้งานล่าสุด แทน setTimeout ยาวๆ — เบราว์เซอร์หน่วง timer ได้เมื่อแท็บอยู่เบื้องหลัง/เครื่องหลับ */
+const IDLE_DEF=4;let idle=false,idleMin=IDLE_DEF,lastAct=Date.now(),idleT=0,idleAt=0,idleXY=null,wokeAt=0;
+/* ไม่พักเมื่อ: ยังไม่เข้า Hub · แท็บถูกซ่อน · เปิดแอปในหน้าต่าง (มองไม่เห็นการใช้งานใน iframe อาจกำลังกรอกฟอร์ม/เฝ้าดูแดชบอร์ด) · กำลังแก้ไขรายการแอป */
+function idleOk(){return idleMin>0&&entered&&!idle&&!document.hidden&&!viewing&&$('#adm').hidden&&$('#aed').hidden&&$('#acf').hidden}
+function idleCheck(){if(idleOk()&&Date.now()-lastAct>=idleMin*60000)idleStart()}
+function idleStart(){
+ const sp=$('#splash');
+ try{
+  idle=true;entered=false;idleAt=Date.now();idleXY=null;pvHide(true);
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();   // กันปุ่ม Enter ที่ใช้ปลุก ไปกดการ์ดที่โฟกัสค้างอยู่
+  sp.hidden=false;sp.style.display='none';sp.classList.remove('hide');sp.classList.add('idle');sp.removeAttribute('aria-hidden');
+  sp.setAttribute('aria-label','พักหน้าจอ แตะเพื่อกลับเข้าใช้งาน');void sp.offsetWidth;sp.style.display='';   // ปิด-เปิด display = เล่นอนิเมชัน CSS ใหม่ทั้งชุด
+  document.body.classList.remove('in');document.body.classList.add('noscroll');
+  try{splashFx()}catch(e){console.warn('ฉากหลังพักหน้าจอใช้ไม่ได้',e)}
+  try{startOrbit()}catch(e){console.warn('วงโคจรไอคอนใช้ไม่ได้',e)}
+  let n=0;const ring=$('#pring'),dot=$('#pdot');
+  const tick=()=>{const p=bkkNow().s/60,a=p*Math.PI*2;   // วงแหวนรอบโลโก้เปลี่ยนเป็นเข็มวินาที
+   ring.style.strokeDasharray=(p*100).toFixed(2)+' 100';dot.setAttribute('cx',(50+48*Math.cos(a)).toFixed(2));dot.setAttribute('cy',(50+48*Math.sin(a)).toFixed(2));
+   if(n++%30===29){sp.style.setProperty('--ix',Math.round(Math.random()*16-8)+'px');sp.style.setProperty('--iy',Math.round(Math.random()*8-2)+'px')}};
+  tick();clearInterval(idleT);idleT=setInterval(tick,1000);
+ }catch(e){reportError(e);enter()}   // พังกลางทางต้องกลับ Hub ได้เสมอ
+}
+function idleEnd(){   // เรียกจาก enter() — ส่วนเปิดหน้า/การ์ดบินลงใช้ของเดิมทั้งหมด
+ clearInterval(idleT);idle=false;lastAct=wokeAt=Date.now();document.body.classList.remove('noscroll');
+ const sp=$('#splash');setTimeout(()=>{if(idle)return;sp.classList.remove('idle');sp.style.removeProperty('--ix');sp.style.removeProperty('--iy')},1000);
+}
+function initIdle(){
+ const v=ls.get('hubIdle');idleMin=['0','3','4','5'].includes(v)?+v:IDLE_DEF;
+ const S=$('#idleSel');S.value=String(idleMin);
+ S.addEventListener('change',()=>{idleMin=+S.value;lastAct=Date.now();const m=idleMin?`จะพักหน้าจอเมื่อไม่ใช้งาน ${idleMin} นาที`:'ปิดการพักหน้าจอแล้ว';
+  if(ls.set('hubIdle',S.value))toast(m,'ok');else toast(m+' (แต่บันทึกค่าไว้ในเครื่องไม่ได้)','err')});
+ const act=()=>{lastAct=Date.now()};
+ ['pointerdown','keydown','wheel','touchstart','touchmove','scroll'].forEach(t=>addEventListener(t,act,{passive:true,capture:true}));
+ addEventListener('pointermove',e=>{
+  if(!idle){act();return}
+  if(e.pointerType!=='mouse'||Date.now()-idleAt<900)return;            // นิ้วใช้การแตะ (click) · ช่วงแรกไม่นับ เพราะบางเบราว์เซอร์ส่ง pointermove เองเมื่อหน้าใต้เมาส์เปลี่ยน
+  if(!idleXY){idleXY=[e.clientX,e.clientY];return}
+  if(Math.hypot(e.clientX-idleXY[0],e.clientY-idleXY[1])>12)enter();   // โต๊ะสั่น/เมาส์ขยับ 1-2 พิกเซล ไม่นับ
+ },{passive:true});
+ addEventListener('wheel',()=>{if(idle)enter()},{passive:true});
+ addEventListener('keydown',e=>{if(idle)e.preventDefault()},true);      // ปุ่มที่ใช้ปลุกไม่ไปสั่งงานอย่างอื่น
+ addEventListener('click',e=>{if(e.isTrusted&&Date.now()-wokeAt<700){e.stopPropagation();e.preventDefault()}},true);  // คลิกที่ตามมาติดๆ หลังขยับเมาส์ปลุก ไม่เผลอเปิดแอป
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)act()});   // เพิ่งกลับมาจากแท็บแอปอื่น = ยังใช้งานอยู่
+ setInterval(idleCheck,5000);
 }
 const BOOT=[[0,'กำลังเชื่อมต่อระบบ…'],[.34,'กำลังโหลดรายการแอป…'],[.72,'กำลังเตรียมหน้าจอ…'],[.97,'พร้อมใช้งาน ✓']];
 function startSplash(){
@@ -1762,7 +1825,7 @@ function init(){
  step('mode',()=>{embed=ls.get('hubEmbed')==='1';modeLabel()});
  step('theme',initTheme);step('clock',startClock);
  step('loadLocal',loadLocal);booted=true;  // ใช้รายการที่ปรับแต่งไว้ในเครื่องนี้ (ถ้ามี) ไม่งั้นใช้ค่าเริ่มต้น
- step('icons',setupIcons);step('render',render);step('recent',renderRecent);step('events',handleEvents);step('admin',initAdmin);step('src',updateSrcInfo);
+ step('icons',setupIcons);step('render',render);step('recent',renderRecent);step('events',handleEvents);step('admin',initAdmin);step('idle',initIdle);step('src',updateSrcInfo);
  // แก้ไขจากอีกแท็บ/หน้าต่างของเครื่องเดียวกัน → อัปเดตตาม (ถ้ากำลังเปิดเมนูแอดมินอยู่ แจ้งเตือนแทนการแทนที่งานที่กำลังแก้)
  addEventListener('storage',e=>{if(e.key!==LS_APPS)return;
   try{
