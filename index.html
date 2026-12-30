@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<!-- SBK Center Hub v44 — v44: หน้าก่อนเข้าระบบใหม่ สไตล์เดียวกับ MAIN MENU 2027 — ภาพอาคาร Seacon Bangkae (ตัดท้องฟ้าออก ฝังในไฟล์) เปิดไฟทีละจังหวะแล้วกล้องเลื่อนขึ้น,
+<!-- SBK Center Hub v45 — v45: ภาพอาคารเลื่อนขึ้นมาจากขอบล่าง (แทนการเริ่มเต็มจอแล้วเลื่อนลง) ไฟติดระหว่างขึ้น มีแสงขอบฟ้าขึ้นตามหลังอาคาร และซูมเข้าช้าๆ; เข้าระบบเร็วขึ้น ~0.6 วิ
+     v44 — v44: หน้าก่อนเข้าระบบใหม่ สไตล์เดียวกับ MAIN MENU 2027 — ภาพอาคาร Seacon Bangkae (ตัดท้องฟ้าออก ฝังในไฟล์) เปิดไฟทีละจังหวะแล้วกล้องเลื่อนขึ้น,
      พื้นหลังไล่สีน้ำเงิน-ม่วง-ส้ม ม่านแสงออโรรา ดาว ไฟส่องฟ้า ละอองสีรวมตัวเป็นโลโก้
      v43 — v43 (ต่อจาก v41 — วิธีเปิดแอปแบบเดิม ไม่ใช้เต็มจอของ v42): เพิ่มแอป "Incident Accident Command Center"; เอฟเฟกต์ตอนกดเปิดแอป (วงสีประจำแอปขยายจากการ์ด ไอคอนเด้ง แถบโหลด),
      การ์ดยุบ-เด้งเมื่อกด, หน้าโหลดในหน้าต่างแอปแสดงไอคอนแอปกลางวงหมุนสีประจำแอป
@@ -181,45 +182,51 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 @media(prefers-reduced-motion:reduce){.sdoor{display:none}.pring{animation:none;opacity:1}#flyL,#sorb{display:none}.card.land{opacity:1}.strack{display:none}}
 
 /* ===== v44: หน้าก่อนเข้าระบบ — ภาพอาคาร Seacon Bangkae + โทนสีเดียวกับ MAIN MENU 2027 =====
-   ลำดับ: อาคารเต็มจอ เปิดไฟทีละจังหวะ → กล้องเลื่อนขึ้น อาคารลงไปอยู่ครึ่งล่าง → ละอองสีรวมเป็นโลโก้ → ชื่อระบบ เวลา → เข้า Hub
-   --cw/--ct = ความกว้าง/ขอบบนของภาพตอนจบ · --ty/--sc = ระยะเลื่อน/ขยายตอนเริ่ม (JS คำนวณให้คลุมจอทุกขนาด) */
+   ลำดับ: ท้องฟ้า → อาคารเลื่อนขึ้นจากขอบล่าง ไฟติดทีละจังหวะ แสงขอบฟ้าขึ้นตาม → ละอองสีรวมเป็นโลโก้ → ชื่อระบบ เวลา → เข้า Hub
+   --cw/--ct = ความกว้าง/ขอบบนของภาพตอนจบ */
 .scr{--cw:max(112vw,min(205vw,85vh));--ct:max(40vh,calc(100vh - var(--cw)*.5628));align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 2.6vh) 20px 0;
  background:radial-gradient(55% 60% at 6% 0,#1c6bea,transparent 78%),radial-gradient(50% 65% at 100% 12%,#f0643f,transparent 80%),linear-gradient(112deg,#0c2264 0%,#1d2a9c 36%,#8a2a92 70%,#dd4a3a 100%)}
 .sbg,.sgrid,.sdoor,.orbit,.strack{display:none}
 #sfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#city{position:absolute;left:50%;top:var(--ct);width:var(--cw);aspect-ratio:1672/941;margin-left:calc(var(--cw)*-.4545);pointer-events:none;transform-origin:45.45% 50%;
- animation:ctMove 1.25s cubic-bezier(.65,0,.2,1) 1.15s both}  /* -.4545 = จัดให้ป้ายชื่อศูนย์ (ไม่ใช่กลางภาพ) อยู่กลางจอ */
-@keyframes ctMove{from{transform:translateY(var(--ty,-20vh)) scale(var(--sc,1.05))}}
+#city{position:absolute;left:50%;top:var(--ct);width:var(--cw);aspect-ratio:1672/941;margin-left:calc(var(--cw)*-.4545);pointer-events:none;transform-origin:45.45% 40%;
+ animation:ctMove 1.9s cubic-bezier(.16,.84,.28,1) .15s both,ctDrift 5s ease-out .6s both}  /* -.4545 = จัดให้ป้ายชื่อศูนย์ (ไม่ใช่กลางภาพ) อยู่กลางจอ */
+@keyframes ctMove{from{transform:translateY(calc(100vh - var(--ct))) scale(1.12)}}  /* เริ่มใต้ขอบล่างจอพอดี ทุกขนาดจอ */
+@keyframes ctDrift{from{scale:1}to{scale:1.035}}  /* ซูมเข้าช้าๆ ภาพไม่นิ่งแข็งหลังขึ้นมาถึงที่ */
+/* แสงขอบฟ้าหลังอาคาร ขึ้นตามมาเหมือนรุ่งเช้า */
+.hz{position:absolute;left:50%;top:calc(var(--ct) - 6vh);width:max(120vw,110vh);height:90vh;margin-left:calc(max(120vw,110vh)/-2);pointer-events:none;opacity:0;
+ background:radial-gradient(closest-side,rgba(255,196,110,.75),rgba(255,110,90,.42) 42%,rgba(214,60,150,.18) 70%,transparent);animation:hzUp 2s cubic-bezier(.2,.7,.3,1) .55s both,hzPulse 2.6s ease-in-out 2.6s infinite alternate}
+@keyframes hzUp{from{opacity:0;transform:translateY(45vh) scale(.7)}to{opacity:1;transform:none}}
+@keyframes hzPulse{to{opacity:.72}}
 #city>*{position:absolute;inset:0;background-size:100% 100%}
-#city .pic{background-image:var(--bld);animation:ctLight 1.15s linear both}
+#city .pic{background-image:var(--bld);animation:ctLight 1.35s linear .3s both}
 @keyframes ctLight{0%{filter:brightness(.12) saturate(.5)}16%{filter:brightness(.16) saturate(.5)}20%{filter:brightness(.6)}26%{filter:brightness(.25)}44%{filter:brightness(.3)}50%{filter:brightness(.85)}56%{filter:brightness(.5)}74%{filter:brightness(.62)}82%{filter:brightness(1.3) saturate(1.15)}100%{filter:brightness(1) saturate(1)}}
 /* แสงวิ่งผ่านตัวอาคาร — ใช้ภาพเดียวกันเป็นหน้ากาก แสงจึงไม่ล้นออกไปบนฟ้า */
 #city .shine{-webkit-mask:var(--bld) 0 0/100% 100%;mask:var(--bld) 0 0/100% 100%;overflow:hidden}
-#city .shine::before{content:"";position:absolute;top:0;bottom:0;left:0;width:26%;background:linear-gradient(100deg,transparent,rgba(255,240,214,.5) 50%,transparent);transform:translateX(-130%);animation:ctShine 2.6s ease-in-out .95s infinite}
+#city .shine::before{content:"";position:absolute;top:0;bottom:0;left:0;width:26%;background:linear-gradient(100deg,transparent,rgba(255,240,214,.5) 50%,transparent);transform:translateX(-130%);animation:ctShine 2.6s ease-in-out 1.5s infinite}
 @keyframes ctShine{60%,100%{transform:translateX(420%)}}
 #city.lite .shine,#city.lite .glow{display:none}
 /* ป้ายชื่อศูนย์เรืองแสงหายใจ */
-#city .glow{inset:12% 28% 62% 20%;background:radial-gradient(closest-side,rgba(255,255,255,.34),rgba(255,170,90,.16) 55%,transparent);mix-blend-mode:screen;opacity:0;animation:ctGlow 1.9s ease-in-out .9s infinite alternate}
+#city .glow{inset:12% 28% 62% 20%;background:radial-gradient(closest-side,rgba(255,255,255,.34),rgba(255,170,90,.16) 55%,transparent);mix-blend-mode:screen;opacity:0;animation:ctGlow 1.9s ease-in-out 1.5s infinite alternate}
 @keyframes ctGlow{to{opacity:1}}
 /* เงาไล่ด้านล่าง ให้แถบสถานะอ่านชัด */
-.scr .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 72%,rgba(12,16,70,.22) 88%,rgba(10,12,54,.6));opacity:0;animation:sxFade .8s 1.5s ease-out forwards}
+.scr .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 72%,rgba(12,16,70,.22) 88%,rgba(10,12,54,.6));opacity:0;animation:sxFade .8s 1.2s ease-out forwards}
 /* เนื้อหาครึ่งบน — ขนาดอิงความสูงจอ ให้จบก่อนถึงหลังคาอาคาร */
 .sc{gap:min(6px,.7vh);max-width:min(760px,100%);position:static}
 .lgw{width:clamp(76px,min(38vw,18.5vh),190px);margin-bottom:.6vh;z-index:2}
-.logo{width:74%;height:74%;animation-delay:1.55s,2.7s;filter:drop-shadow(0 10px 26px rgba(8,10,60,.6))}
-.pring{animation-delay:1.9s}.rip2{animation-delay:2.2s}.rip2.d2{animation-delay:3.05s}.rip2.d3{animation-delay:3.9s}
+.logo{width:74%;height:74%;animation-delay:.95s,2.1s;filter:drop-shadow(0 10px 26px rgba(8,10,60,.6))}
+.pring{animation-delay:1.3s}.rip2{animation-delay:1.6s}.rip2.d2{animation-delay:2.45s}.rip2.d3{animation-delay:3.3s}
 .stitle{z-index:2;font-size:clamp(25px,min(8vw,8vh),72px);line-height:1.2;letter-spacing:.05em}
-.stitle span{background:none;color:#fff;filter:drop-shadow(0 4px 12px rgba(8,10,60,.55));animation-delay:calc(1.75s + var(--i)*45ms),calc(2.8s + var(--i)*45ms)}
+.stitle span{background:none;color:#fff;filter:drop-shadow(0 4px 12px rgba(8,10,60,.55));animation-delay:calc(1.15s + var(--i)*45ms),calc(2.2s + var(--i)*45ms)}
 .stitle span.au{color:#ffd076}
-.scr .sub{position:relative;z-index:2;color:#fff;letter-spacing:.2px;font-size:clamp(11.5px,min(3.15vw,2.3vh),19px);text-shadow:0 1px 8px rgba(8,10,60,.6);animation-delay:2.2s}
-.dt{z-index:2;margin-top:.7vh;padding:min(8px,.8vh) 26px;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,18,84,.5);border-color:rgba(255,255,255,.28);animation-delay:2.35s}
+.scr .sub{position:relative;z-index:2;color:#fff;letter-spacing:.2px;font-size:clamp(11.5px,min(3.15vw,2.3vh),19px);text-shadow:0 1px 8px rgba(8,10,60,.6);animation-delay:1.6s}
+.dt{z-index:2;margin-top:.7vh;padding:min(8px,.8vh) 26px;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,18,84,.5);border-color:rgba(255,255,255,.28);animation-delay:1.75s}
 .dt .d{color:#fff;font-size:clamp(13px,min(3.4vw,2vh),17px);line-height:1.5}
 .dt .t{font-size:clamp(26px,min(9vw,5.6vh),52px);line-height:1.2;background-image:linear-gradient(90deg,#8fe6ff,#fff,#ffd076,#ffb0d4,#8fe6ff)}
 .sboot{position:absolute;z-index:4;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 2.6vh);margin:0;width:min(520px,calc(100vw - 32px));translate:-50% 0;padding:12px 18px 10px;border-radius:20px;background:rgba(10,14,66,.8);
- border:1px solid rgba(255,255,255,.24);animation-delay:.35s}
+ border:1px solid rgba(255,255,255,.24);animation-delay:1s}
 .bs{color:rgba(255,255,255,.72)}.bmeta{color:#fff;font-size:13px}.bar i{background:linear-gradient(90deg,#39c8ff,#7a6bff,#f2509a,#ff9a3c)}
 .hint{margin-top:4px;color:rgba(255,255,255,.85);animation-delay:1.6s,2.2s}
-.scr.hide #city{animation:ctMove 1.25s cubic-bezier(.65,0,.2,1) 1.15s both,ctOut .95s cubic-bezier(.6,0,.3,1) forwards}
+.scr.hide #city{animation:ctMove 1.9s cubic-bezier(.16,.84,.28,1) .15s both,ctDrift 5s ease-out .6s both,ctOut .95s cubic-bezier(.6,0,.3,1) forwards}
 @keyframes ctOut{to{transform:scale(1.14) translateY(5%)}}
 @media(max-height:560px){.scr{padding-top:calc(env(safe-area-inset-top,0px) + 1.4vh)}.lgw{width:min(19vh,90px)}.sboot{padding:6px 14px}.sboot .bmeta{margin-top:2px}.bsteps{display:none}}
 @media(max-width:380px){.bs{font-size:11px;gap:4px}}
@@ -730,7 +737,7 @@ body:not(.in) #bgfx *,body.noscroll #bgfx *{animation-play-state:paused}
  <div class="sbg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i></div>
  <div class="sgrid" aria-hidden="true"></div>
  <canvas id="sfx" aria-hidden="true"></canvas>
- <div id="city" aria-hidden="true"><div class="pic"></div><div class="shine"></div><div class="glow"></div></div><div class="shade" aria-hidden="true"></div>
+ <div class="hz" aria-hidden="true"></div><div id="city" aria-hidden="true"><div class="pic"></div><div class="shine"></div><div class="glow"></div></div><div class="shade" aria-hidden="true"></div>
  <div class="semb" id="semb" aria-hidden="true"></div>
  <div id="sorb" aria-hidden="true"></div>
  <svg class="strack" id="strack" aria-hidden="true"><ellipse id="sell" cx="50%" cy="50%" rx="0" ry="0"/></svg>
@@ -787,7 +794,7 @@ body:not(.in) #bgfx *,body.noscroll #bgfx *{animation-play-state:paused}
  <div class="grid" id="grid"></div>
  <div class="empty" id="empty" hidden>🔎 ไม่พบแอปในหมวดนี้<br><button id="resetF">แสดงทั้งหมด</button></div>
 </main>
-<footer>SBK Center Hub v44 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ · วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่างแอป (👁️ เปิด/ปิด)</span><br><span class="srcinfo" id="srcInfo"></span></footer>
+<footer>SBK Center Hub v45 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ · วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่างแอป (👁️ เปิด/ปิด)</span><br><span class="srcinfo" id="srcInfo"></span></footer>
 
 <!-- ===== v27: เมนูแอดมิน ===== -->
 <div id="pv" aria-hidden="true"><div class="pvb"><div class="pvh"><span class="pi"></span><div class="pt"><b></b><small></small></div><span class="lv"><i></i>LIVE</span></div><div class="pvs" inert><div class="pvp"><div class="bi"></div><div class="bar"></div><div class="ld">กำลังโหลดตัวอย่าง…</div></div></div><div class="pvf"><span>🖱️ คลิกเพื่อเปิดแอป</span><span><kbd>Esc</kbd> ปิดพรีวิว</span></div></div></div>
@@ -852,7 +859,7 @@ addEventListener('error',e=>{if(e.target&&e.target!==window)return;reportError(e
 addEventListener('unhandledrejection',e=>reportError(e.reason));
 
 /* ===== 1. ตั้งค่า ===== */
-const SPLASH_MS=4600;          // ระยะแสดงหน้าเปิดระบบ (v44: ภาพอาคารเต็มจอ ~1.3 วิ แล้วจึงแสดงโลโก้/เวลา — ไม่ควรต่ำกว่า 4000) · แตะ/กดปุ่มเพื่อข้ามได้
+const SPLASH_MS=4000;          // ระยะแสดงหน้าเปิดระบบ (v45: อาคารขึ้นจากล่าง ~1.8 วิ พร้อมโลโก้ — ไม่ควรต่ำกว่า 3400) · แตะ/กดปุ่มเพื่อข้ามได้
 const LOAD_SLOW_MS=8000,LOAD_FAIL_MS=25000;
 const B='https://center124-glitch.github.io/';
 /* u = โฟลเดอร์บน GitHub Pages (ตรวจแล้วว่าเปิดได้จริง แม้ชื่อบางตัวดูแปลก เช่น "-CCTV_OPS", "Car_Dadabase_Pro" — ห้ามแก้ตัวสะกด) */
@@ -1188,7 +1195,7 @@ function startOrbit(){
  // บินเข้าจากนอกจอทีละตัว (เริ่มหลังประตูแสงเปิด)
  orb.els.forEach((o,k)=>{const dx=Math.cos(o.ang)*innerWidth*.7,dy=Math.sin(o.ang)*innerHeight*.7;
   o.e.animate([{translate:`${dx.toFixed(0)}px ${dy.toFixed(0)}px`,scale:'.2',opacity:0},{opacity:1,offset:.5},{translate:'0px 0px',scale:'1',opacity:1}],
-   {duration:900,delay:1900+k*Math.min(45,900/n),easing:'cubic-bezier(.2,1.1,.35,1)',fill:'backwards'})});
+   {duration:900,delay:1300+k*Math.min(45,900/n),easing:'cubic-bezier(.2,1.1,.35,1)',fill:'backwards'})});
  const step=()=>{if(!orb||orb.done)return;const t=(performance.now()-orb.t0)/1000,g=orb.g,rot=t*Math.PI*2/48;  // 1 รอบ / 48 วินาที
   for(const o of orb.els){const a=o.ang+rot,y=Math.sin(a),d=(y+1)/2;   // d: 0 = ไกล (บน) … 1 = ใกล้ (ล่าง)
    o.e.style.transform=`translate(${(g.cx+Math.cos(a)*g.rx).toFixed(1)}px,${(g.cy+y*g.ry).toFixed(1)}px) scale(${(g.ring?.68+.4*d:.84+.18*d).toFixed(3)})`;
@@ -1373,13 +1380,7 @@ function enter(){
 }
 /* ===== v44: ฉากหลังหน้าเปิดระบบ — ม่านแสงออโรรา ดาว ไฟส่องฟ้าจากหลังคา และละอองสีรวมตัวเป็นโลโก้ =====
    วาดบน canvas หลังตัวอาคาร (ภาพตัดท้องฟ้าออกแล้ว) จึงเห็นแสงลอดหลังอาคารจริง · หยุดเองหลังเข้า Hub */
-function cityFit(){  // ฉากเปิด: เลื่อน/ขยายอาคารให้อยู่กลางจอและคลุมจอ ไม่ว่าจอแนวไหน
- const C=$('#city'),W=innerWidth,H=innerHeight,h=C.offsetHeight,top=C.offsetTop;if(!h)return;
- C.style.setProperty('--ty',(W>H?(H-h)/2-top:0).toFixed(0)+'px');   // แนวตั้ง: ภาพชิดขอบล่างอยู่แล้ว เลื่อนขึ้นจะเห็นขอบภาพ
- C.style.setProperty('--sc',(W>H?Math.max(1.03,H/h*1.03):1.07).toFixed(3));
-}
 function splashFx(){
- cityFit();
  const cv=$('#sfx'),x=cv.getContext&&cv.getContext('2d');if(!x)return;
  const HUE=['#39d6ff','#5b8cff','#a765ff','#ff5fae','#ff7a3c','#ffd04a'],R=Math.random;let W,H;
  const size=()=>{const D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0)};
@@ -1398,19 +1399,19 @@ function splashFx(){
    x.fill()}
   x.fillStyle='#fff';for(const s of stars){x.globalAlpha=.3+.5*Math.abs(Math.sin(t*1.3+s.p));x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,6.283);x.fill()}
   // ไฟส่องฟ้าจากหลังคา แกว่งช้าๆ
-  const b=city.getBoundingClientRect(),on=Math.min(1,Math.max(0,(t-.9)/.8));
+  const b=city.getBoundingClientRect(),on=Math.min(1,Math.max(0,(t-1.3)/.8));
   if(on)[[.16,-.42,'#6fd3ff'],[.37,-.16,'#ffd9a0'],[.58,.17,'#ffb3dc'],[.86,.42,'#b6a2ff']].forEach(([px,an,c],k)=>{
    const X=b.left+b.width*px,Y=b.top+b.height*(k===0||k===3?.4:.2),a=an+Math.sin(t*.8+k*1.7)*.16,len=H*1.05,w=.05;
    const g=x.createLinearGradient(X,Y,X+Math.sin(a)*len,Y-Math.cos(a)*len);g.addColorStop(0,c+'70');g.addColorStop(1,c+'00');
    x.globalAlpha=on*.75;x.fillStyle=g;x.beginPath();x.moveTo(X,Y);x.lineTo(X+Math.sin(a-w)*len,Y-Math.cos(a-w)*len);x.lineTo(X+Math.sin(a+w)*len,Y-Math.cos(a+w)*len);x.fill()});
   // ละอองสีหมุนเข้ารวมที่โลโก้ แล้วแตกเป็นวงคลื่น
-  if(t>.75&&t<3.4){const m=lg.getBoundingClientRect(),X=m.left+m.width/2,Y=m.top+m.height/2,RR=Math.hypot(W,H)/2;
-   for(const d of dots){const q=(t-.75-d.w)/.95;if(q<=0||q>=1)continue;const e=1-q*q*q,a=d.a+q*2.4,rr=RR*d.d*e;
+  if(t>.15&&t<2.8){const m=lg.getBoundingClientRect(),X=m.left+m.width/2,Y=m.top+m.height/2,RR=Math.hypot(W,H)/2;
+   for(const d of dots){const q=(t-.15-d.w)/.95;if(q<=0||q>=1)continue;const e=1-q*q*q,a=d.a+q*2.4,rr=RR*d.d*e;
     x.globalAlpha=Math.min(1,q*4)*.95;x.fillStyle=d.c;x.beginPath();x.arc(X+Math.cos(a)*rr,Y+Math.sin(a)*rr*.75,d.r,0,6.283);x.fill()}
-   const q=(t-1.75)/1.1;if(q>0&&q<1){x.globalAlpha=(1-q)*.8;x.strokeStyle='#ffd9a0';x.lineWidth=5*(1-q)+.5;x.beginPath();x.arc(X,Y,m.width*(.4+q*2.2),0,6.283);x.stroke()}}
+   const q=(t-1.15)/1.1;if(q>0&&q<1){x.globalAlpha=(1-q)*.8;x.strokeStyle='#ffd9a0';x.lineWidth=5*(1-q)+.5;x.beginPath();x.arc(X,Y,m.width*(.4+q*2.2),0,6.283);x.stroke()}}
   x.globalAlpha=1;
  }
- const rs=()=>{size();cityFit();if(reduce)scene(3.5)};addEventListener('resize',rs);
+ const rs=()=>{size();if(reduce)scene(3.5)};addEventListener('resize',rs);
  if(reduce){scene(3.5);return}
  let endT=0,fc=0,lite=false;(function f(){
   const n=performance.now();
