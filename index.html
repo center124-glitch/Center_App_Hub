@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<!-- SBK Center Hub v47 — v47: เปลี่ยนภาพอาคารเป็นภาพใหม่ทั้งหมด (หน้าเปิดระบบ + พักหน้าจอ) และเพิ่มภาพอาคารเบลอพร้อมแสงสีที่มุมซ้ายล่างของแดชบอร์ด
+<!-- SBK Center Hub v48 — v48: ใช้งานง่ายขึ้น — ค้นหาด่วน (พิมพ์ได้ทันที / กด "/" / ปุ่ม 🔍 · ลืมเปลี่ยนภาษาแป้นพิมพ์ก็เจอ), ปักหมุดแอปที่ใช้บ่อย ⭐, ใช้ลูกศรเลื่อนเลือกการ์ด,
+     การ์ดแบบใหม่บนจอใหญ่ (ไอคอน/ตัวหนังสือใหญ่ขึ้น), "ใช้ล่าสุด" ย้ายไปแถวเดียวกับหมวด, การ์ดไหลไปตำแหน่งใหม่เมื่อเปลี่ยนหมวด, หัวเว็บมือถือจัดใหม่ + แถบหมวดติดด้านบน
+     v47 — v47: เปลี่ยนภาพอาคารเป็นภาพใหม่ทั้งหมด (หน้าเปิดระบบ + พักหน้าจอ) และเพิ่มภาพอาคารเบลอพร้อมแสงสีที่มุมซ้ายล่างของแดชบอร์ด
      v46 — v46: พักหน้าจออัตโนมัติเมื่อไม่มีการใช้งาน (ค่าเริ่มต้น 4 นาที เลือก 3/4/5 นาที หรือปิด ได้ในเมนู ⚙️) — แสดงอาคาร + นาฬิกาสด
      แตะ/ขยับเมาส์/กดปุ่มเพื่อกลับ; ไม่พักขณะเปิดแอปในหน้าต่าง หรือเปิดเมนู ⚙️ อยู่
      v45 — v45: ภาพอาคารเลื่อนขึ้นมาจากขอบล่าง (แทนการเริ่มเต็มจอแล้วเลื่อนลง) ไฟติดระหว่างขึ้น มีแสงขอบฟ้าขึ้นตามหลังอาคาร และซูมเข้าช้าๆ; เข้าระบบเร็วขึ้น ~0.6 วิ
@@ -268,6 +270,7 @@ header{position:sticky;top:0;z-index:20;padding:calc(12px + env(safe-area-inset-
 
 /* ===== หน้าหลัก ===== */
 main{max-width:1480px;margin:0 auto;padding:18px;position:relative}
+.nav,.rec,.tabs{overflow-anchor:none}
 /* ===== v16: คำทักทาย + สถิติ ย้ายขึ้นไปอยู่ในส่วนหัว (เดิมเป็นแบนเนอร์แยกใต้หัวเว็บ) ===== */
 .hinfo{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 6px;transition:max-height .35s ease,opacity .25s ease,margin .35s ease}
 .hgreet{position:relative;overflow:hidden;margin:0 auto;min-width:0;padding:6px 18px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);line-height:1.35}
@@ -675,6 +678,71 @@ body.noscroll #net{top:calc(66px + env(safe-area-inset-top,0px))}
 :root[data-theme="dark"] #bgfx .dots{background-image:radial-gradient(rgba(167,139,250,.16) 1.2px,transparent 1.6px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #bgfx{--oo:.38;--ro:.32}}
 /* หยุดอนิเมชันพื้นหลังเมื่อมองไม่เห็น (หน้าเปิดระบบบังอยู่ / เปิดแอปในหน้า / แท็บซ่อน) ประหยัดแรงเครื่อง */
+/* ===== v48: แถวหมวด + ใช้ล่าสุด อยู่บรรทัดเดียวกันบนจอใหญ่ (เดิมคนละแถว ดันการ์ดล้นจอโน้ตบุ๊ก) ===== */
+.rc .rn{overflow:hidden;text-overflow:ellipsis;max-width:190px}
+@media(min-width:1100px){
+ .nav{display:flex;align-items:center;gap:18px}.nav .tabs{flex:none;order:1}
+ .nav .rec{order:2;flex:1 1 0;min-width:0;justify-content:flex-end;padding:0 2px;overflow:hidden;height:52px}
+ .rc .rn{max-width:120px}.rc{min-height:38px;padding:5px 12px}
+}
+/* ===== v48: การ์ดแบบ "ไทล์" (จอใหญ่) — ไอคอนใหญ่ด้านบน ข้อความได้ความกว้างเต็มการ์ด ===== */
+.grid.fit.tile .card{grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;grid-template-areas:"ic go" "h h" "p p";align-content:start;row-gap:calc(5px*var(--t,1));column-gap:6px;padding:calc(14px*var(--t,1)) calc(16px*var(--t,1)) calc(8px*var(--t,1));border-radius:22px}
+.grid.fit.tile .card .ic{font-size:calc(27px*var(--t,1));align-self:start}
+.grid.fit.tile .card h3{font-size:calc(17.5px*var(--t,1));line-height:1.3}
+.grid.fit.tile .card p{font-size:calc(13.6px*var(--t,1));line-height:1.42}
+.grid.fit.tile .go,.grid.fit.tile .card:hover .go{justify-self:end;align-self:start;margin:calc(3px*var(--t,1)) 0 0;font-size:calc(11.5px*var(--t,1));padding:calc(3px*var(--t,1)) calc(11px*var(--t,1))}
+/* กุญแจ: ย้ายไปมุมไอคอน เหลือมุมขวาให้ปุ่มปักหมุด */
+.grid.fit .lock,.grid.fit.narrow .lock{top:6px;left:6px;right:auto;bottom:auto;padding:1px 5px;font-size:10.5px;z-index:2;background:rgba(0,0,0,.42)}.grid.fit .lock .lt{display:none}
+.grid.fit.tile .lock{top:calc(46px*var(--t,1));left:calc(50px*var(--t,1))}
+/* ปักหมุด */
+.pin{position:absolute;z-index:3;right:4px;bottom:4px;width:36px;height:36px;display:grid;place-items:center;border-radius:12px;cursor:pointer;opacity:.6;transition:opacity .2s,transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}
+.pin svg{width:18px;height:18px;fill:rgba(255,255,255,.12);stroke:#fff;stroke-width:1.8;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+.card.pinned .pin{opacity:1}.card.pinned .pin svg{fill:#ffd84d;stroke:#fff6d0}
+.card.pinned{border-color:rgba(255,224,120,.85);box-shadow:0 12px 26px -10px var(--glow,rgba(0,0,0,.3)),0 0 0 2px rgba(255,214,77,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.grid.fit.tile:not(.narrow) .card p{-webkit-line-clamp:3}
+.grid.fit.tile .pin{top:calc(13px*var(--t,1));right:calc(102px*var(--t,1));bottom:auto;width:32px;height:32px}
+@media(hover:hover){.pin{opacity:0}.card:hover .pin,.card:focus-visible .pin{opacity:.8}.pin:hover{opacity:1!important;transform:scale(1.22) rotate(-10deg);background:rgba(255,255,255,.22)}}
+.card:focus-visible{outline:3px solid #fff;outline-offset:-5px;box-shadow:0 0 0 4px #7c3aed,0 16px 30px -10px var(--glow)}
+.pst{position:fixed;z-index:60;pointer-events:none;font-size:15px;line-height:1;color:#ffc928;text-shadow:0 0 8px rgba(255,190,40,.8)}
+/* แสงกวาดผ่านการ์ดเป็นคลื่นเฉียง นานๆ ครั้ง */
+.card.sweep::before{animation:cSweep 1.1s ease-in-out both;animation-delay:var(--sw,0ms)}
+@keyframes cSweep{from{left:-80%}to{left:140%}}
+/* ===== v48: ค้นหาด่วน ===== */
+#findBtn .k{font:600 11px/1 inherit;padding:3px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14)}
+#cmd{position:fixed;inset:0;z-index:70;display:flex;justify-content:center;align-items:flex-start;padding:min(13vh,120px) 14px 14px;background:rgba(18,12,58,.46);animation:cmdBg .2s ease-out}
+#cmd[hidden]{display:none}@keyframes cmdBg{from{opacity:0}}
+.cbox{width:min(640px,100%);max-height:min(560px,72vh);max-height:min(560px,72dvh);display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(20,8,80,.6);animation:cmdIn .34s cubic-bezier(.2,1.25,.4,1)}
+@keyframes cmdIn{from{opacity:0;transform:translateY(-18px) scale(.96)}}
+.cin{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:20px}
+.cin input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--text);font:500 18px/1.5 inherit;font-family:inherit}.cin input::placeholder{color:var(--muted);opacity:.8}
+.cin button{flex:none;min-width:40px;min-height:36px;border-radius:10px;border:1px solid var(--line);color:var(--muted);font-size:12px;background:none}
+#cmdL{overflow-y:auto;overscroll-behavior:contain;padding:8px;flex:1}
+.cg{padding:8px 10px 4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.ci{position:relative;width:100%;display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:15px;text-align:left;color:var(--text);background:none;cursor:pointer}
+.ci .cic{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;font-size:21px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 6px 12px -6px var(--c1);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.ci .ct{min-width:0;flex:1}.ci b{display:block;font-size:15.5px;font-weight:600;line-height:1.4}.ci small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci mark{background:rgba(255,193,40,.42);color:inherit;border-radius:4px}
+.ci .ce{flex:none;font-size:12px;color:var(--muted);opacity:0}
+.ci.sel{background:rgba(124,58,237,.13);box-shadow:inset 0 0 0 1.5px rgba(124,58,237,.4)}.ci.sel .cic{transform:scale(1.1) rotate(-5deg)}.ci.sel .ce{opacity:1}
+.cno{padding:34px 16px;text-align:center;color:var(--muted);line-height:1.7}
+.cft{display:flex;gap:16px;padding:9px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(hover:none){#pvBtn,.cft,.ci .ce{display:none}}
+@media(min-width:900px){main{min-height:calc(100vh - var(--hh,77px))}}   /* หมวดที่มีแอปน้อย: ข้อความท้ายหน้าไม่ลอยขึ้นมากลางจอ */
+@media(min-width:600px) and (max-width:899px){.card h3{font-size:17px}.card p{font-size:13.2px}}
+@media(max-width:1099px){#findBtn .lbl,#findBtn .k{display:none}}
+@media(max-width:599px){
+ /* หัวเว็บ 2 แถว: โลโก้-ชื่อ-เวลา / คำทักทาย-ปุ่ม (เดิมอัดแถวเดียว ชื่อแอปเหลือ "S…") · เลื่อนลงแล้วยุบเหลือแถวเดียว */
+ #pvBtn,.chips{display:none}
+ header::after{content:"";order:6;flex-basis:100%;height:10px}.clk{order:5}
+ header .hinfo{order:7;flex:1 1 0;min-width:0;margin-top:0;transition:none}header .ib{order:8;padding:6px 10px}
+ header.sm::after,header.sm .hinfo,header.sm .clk{display:none}
+ .nav{display:contents}   /* sticky ทำงานได้เฉพาะในกรอบของแม่ — ให้แม่เป็น main ที่ยาวทั้งรายการ */
+ .tabs{position:sticky;top:var(--hh,72px);z-index:15;margin:0 -12px;padding:10px 14px}
+ header.sm~main .tabs{background:var(--bg);box-shadow:0 8px 14px -10px rgba(40,20,120,.35)}
+ .card h3{font-size:15.5px;padding-right:0}.card p{font-size:12.8px}.card.locked h3{padding-right:74px}
+ #cmd{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+}
+@media(prefers-reduced-motion:reduce){.card.sweep::before{animation:none}}
 /* ===== v47: ภาพอาคารเบลอ + แสงสี มุมซ้ายล่างของแดชบอร์ด (อยู่หลังการ์ดเสมอ) ===== */
 #bgfx .mall,#bgfx .mglow{left:-3vw;bottom:0;width:clamp(460px,50vw,1150px);aspect-ratio:1751/981;transform-origin:0 100%}
 #bgfx .mall{background-size:100% 100%;opacity:var(--mo,.62);-webkit-mask:radial-gradient(105% 125% at 12% 100%,#000 34%,transparent 78%);mask:radial-gradient(105% 125% at 12% 100%,#000 34%,transparent 78%);animation:mallIn 1.6s cubic-bezier(.16,.84,.28,1) both,mallDrift 26s ease-in-out 1.6s infinite alternate}
@@ -804,9 +872,10 @@ body:not(.in) #bgfx *,body.noscroll #bgfx *{animation-play-state:paused}
  <svg class="hlogo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo"/></svg>
  <div class="ht"><b>SBK Center Hub</b><small>รวมแอปห้อง Center · Seacon Bangkae</small></div>
  <div class="hinfo">
-  <div class="hgreet"><div class="hi"><span id="hi"></span> <span class="wave">👋</span></div><div class="hs">เลือกระบบที่ต้องการใช้งานได้เลย</div></div>
+  <div class="hgreet"><div class="hi"><span id="hi"></span> <span class="wave">👋</span></div><div class="hs" id="hs">เลือกระบบที่ต้องการใช้งานได้เลย</div></div>
   <div class="chips"><div class="chip"><b id="nApps">0</b><span>แอปทั้งหมด</span></div><div class="chip"><b id="nCats">0</b><span>หมวดงาน</span></div></div>
  </div>
+ <button class="ib" id="findBtn" title="ค้นหาแอป (พิมพ์ได้ทันที หรือกด /)" aria-label="ค้นหาแอป" aria-haspopup="dialog">🔍<span class="lbl">ค้นหา</span><span class="k" aria-hidden="true">/</span></button>
  <button class="ib" id="adminBtn" title="จัดการแอป (เพิ่ม/ลบ/เรียงลำดับ)" aria-label="จัดการแอป">⚙️</button>
  <button class="ib" id="pvBtn" aria-pressed="true" title="พรีวิวแอปเมื่อวางเมาส์บนการ์ด (เปิด/ปิด)" aria-label="พรีวิวแอปเมื่อวางเมาส์">👁️</button>
  <button class="ib" id="theme" aria-label="สลับโหมดมืด/สว่าง">🌙</button>
@@ -815,13 +884,19 @@ body:not(.in) #bgfx *,body.noscroll #bgfx *{animation-play-state:paused}
 </header>
 
 <main>
- <div class="rec" id="rec"></div>
- <div class="tabs" id="tabs" role="tablist" aria-label="หมวดงาน"></div>
+ <div class="nav" id="nav"><div class="rec" id="rec"></div>
+ <div class="tabs" id="tabs" role="tablist" aria-label="หมวดงาน"></div></div>
  <div class="grid" id="grid"></div>
  <div class="empty" id="empty" hidden>🔎 ไม่พบแอปในหมวดนี้<br><button id="resetF">แสดงทั้งหมด</button></div>
 </main>
-<footer>SBK Center Hub v47 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: Esc กลับ · วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่างแอป (👁️ เปิด/ปิด)</span><br><span class="srcinfo" id="srcInfo"></span></footer>
+<footer>SBK Center Hub v48 · เมนูทั้งหมดเปิดจากระบบเดิมโดยตรง ข้อมูลเป็นปัจจุบันเสมอ<span class="kbd"><br>ปุ่มลัด: พิมพ์ชื่อแอปหรือกด / เพื่อค้นหา · ลูกศรเลื่อนเลือกการ์ด · Shift+Enter ปักหมุด · Esc กลับ<br>วางเมาส์บนการ์ดค้างไว้เพื่อดูตัวอย่างแอป (👁️ เปิด/ปิด)</span><br><span class="srcinfo" id="srcInfo"></span></footer>
 
+<!-- ===== v48: ค้นหาด่วน ===== -->
+<div id="cmd" role="dialog" aria-modal="true" aria-label="ค้นหาแอป" hidden><div class="cbox">
+ <div class="cin"><span aria-hidden="true">🔍</span><input id="cmdQ" type="text" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์ชื่อแอป เช่น รถ, CCTV, ตารางเวร" role="combobox" aria-expanded="true" aria-controls="cmdL" aria-label="ค้นหาแอป"><button type="button" id="cmdX" aria-label="ปิดการค้นหา">ปิด</button></div>
+ <div id="cmdL" role="listbox" aria-label="ผลการค้นหา"></div>
+ <div class="cft" aria-hidden="true"><span>↑ ↓ เลือก</span><span>Enter เปิด</span><span>Esc ปิด</span></div>
+</div></div>
 <!-- ===== v27: เมนูแอดมิน ===== -->
 <div id="pv" aria-hidden="true"><div class="pvb"><div class="pvh"><span class="pi"></span><div class="pt"><b></b><small></small></div><span class="lv"><i></i>LIVE</span></div><div class="pvs" inert><div class="pvp"><div class="bi"></div><div class="bar"></div><div class="ld">กำลังโหลดตัวอย่าง…</div></div></div><div class="pvf"><span>🖱️ คลิกเพื่อเปิดแอป</span><span><kbd>Esc</kbd> ปิดพรีวิว</span></div></div></div>
 <div id="adm" hidden role="dialog" aria-modal="true" aria-labelledby="admT">
@@ -1001,39 +1076,72 @@ function toggleTheme(){
 }
 
 /* ===== 4. แสดงการ์ดแอป ===== */
+/* v48: ปักหมุด — เก็บเป็นลิงก์แอปในเครื่องนี้ (hubFav) แอปที่ปักขึ้นก่อนในทุกหมวด โดยไม่แก้ลำดับที่ตั้งไว้ในเมนู ⚙️ */
+let favs=new Set();
+function loadFavs(){let f=[];try{f=JSON.parse(ls.get('hubFav')||'[]')}catch(e){}favs=new Set((Array.isArray(f)?f:[]).filter(x=>typeof x==='string'))}
+const isFav=a=>favs.has(keyU(a.u));
+const inCat=(a,c)=>c==='all'||(c==='fav'?isFav(a):a.c===c);
+function togglePin(u,x,y){
+ const a=byU(u);if(!a)return;const k=keyU(a.u),on=!favs.has(k);on?favs.add(k):favs.delete(k);
+ const ok=ls.set('hubFav',JSON.stringify([...favs]));
+ render();if(on)pinBurst(x,y);
+ toast((on?`⭐ ปักหมุด “${a.n}” ไว้ด้านหน้าแล้ว`:`เลิกปักหมุด “${a.n}” แล้ว`)+(ok?'':' (แต่บันทึกไว้ในเครื่องไม่ได้)'),ok?'ok':'err');
+}
+function pinBurst(x,y){
+ if(reduce||x==null||!document.body.animate)return;
+ for(let k=0;k<9;k++){const e=document.createElement('span'),a=k/9*6.283+Math.random()*.5,d=34+Math.random()*34;e.className='pst';e.textContent='★';e.style.left=x-7+'px';e.style.top=y-7+'px';document.body.appendChild(e);
+  e.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1.1) rotate(90deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*d*1.2}px,${Math.sin(a)*d*1.2+18}px) scale(.2) rotate(200deg)`,opacity:0}],{duration:750,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>e.remove()}
+}
 function render(){
- if(cat!=='all'&&!APPS.some(a=>a.c===cat))cat='all';
- const list=APPS.filter(a=>cat==='all'||a.c===cat);
- const key=cat+'|'+list.map(a=>a.u).join(),an=key!==lastKey;lastKey=key; // เล่นอนิเมชันเฉพาะตอนผลลัพธ์เปลี่ยน
- $('#grid').innerHTML=list.map((a,x)=>`<button type="button" class="card${landMode?' land':an?' anim':''}${a.lock?' locked':''}" style="background:linear-gradient(135deg,${a.g[0]},${a.g[1]});--c1:${a.g[0]};--c2:${a.g[1]};--glow:${a.g[0]}aa;animation-delay:${x*60}ms" data-u="${esc(a.u)}" data-c="${a.c}" aria-label="เปิด ${esc(a.n)}">
+ if(cat!=='all'&&!APPS.some(a=>inCat(a,cat)))cat='all';   // หมวดที่ไม่เหลือแอป/เลิกปักหมุดหมดแล้ว → กลับไปหมวดทั้งหมด
+ const G=$('#grid'),sel=APPS.filter(a=>inCat(a,cat)),list=[...sel.filter(isFav),...sel.filter(a=>!isFav(a))];
+ const key=cat+'|'+list.map(a=>a.u).join(),chg=key!==lastKey;
+ const flip=chg&&lastKey&&entered&&!landMode&&!reduce&&!viewing&&!!G.animate;   // การ์ดไหลไปตำแหน่งใหม่ แทนการวาดใหม่ทั้งชุด — ตามองตามได้ว่าการ์ดไปอยู่ไหน
+ const old=new Map();if(flip)[...G.children].forEach(c=>old.set(c.dataset.u,c.getBoundingClientRect()));
+ const act=document.activeElement,fu=act&&act.classList.contains('card')?act.dataset.u:null;
+ const an=chg&&!flip;lastKey=key;
+ G.innerHTML=list.map((a,x)=>`<button type="button" class="card${landMode?' land':an?' anim':''}${a.lock?' locked':''}${isFav(a)?' pinned':''}" style="background:linear-gradient(135deg,${a.g[0]},${a.g[1]});--c1:${a.g[0]};--c2:${a.g[1]};--glow:${a.g[0]}aa;animation-delay:${x*60}ms" data-u="${esc(a.u)}" data-c="${a.c}" aria-label="เปิด ${esc(a.n)}${isFav(a)?' (ปักหมุดไว้)':''}">
   ${a.lock?'<span class="lock" title="ต้องใช้รหัสผ่านเจ้าหน้าที่">🔒<span class="lt"> รหัสผ่าน</span></span>':''}
-  <div class="ic" aria-hidden="true" style="animation-delay:-${(x*0.45).toFixed(2)}s">${esc(a.i)}</div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><span class="go">เปิดแอป <span class="garr">→</span></span><i class="hl" aria-hidden="true"></i><i class="spot" aria-hidden="true"></i><i class="rim" aria-hidden="true"></i></button>`).join('');
+  <div class="ic" aria-hidden="true" style="animation-delay:-${(x*0.45).toFixed(2)}s">${esc(a.i)}</div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><span class="go">เปิดแอป <span class="garr">→</span></span><i class="hl" aria-hidden="true"></i><i class="spot" aria-hidden="true"></i><i class="rim" aria-hidden="true"></i><span class="pin" aria-hidden="true" title="${isFav(a)?'เลิกปักหมุด':'ปักหมุดไว้ด้านหน้า'}"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span></button>`).join('');
  $('#empty').hidden=list.length>0;
- if(cat!=='all'&&!APPS.some(a=>a.c===cat))cat='all'; // หมวดที่ถูกลบแอปหมดแล้ว → กลับไปหมวดทั้งหมด
- $('#tabs').innerHTML=CATS.filter(c=>c[0]==='all'||APPS.some(a=>a.c===c[0])).map(c=>`<button type="button" role="tab" aria-selected="${c[0]===cat}" class="tab ${c[0]===cat?'on':''}" data-c="${c[0]}">${esc(c[1])}<span class="n">${c[0]==='all'?APPS.length:APPS.filter(a=>a.c===c[0]).length}</span></button>`).join('');
- moveTabInd();
- scheduleFit();
+ const T=$('#tabs'),sx=T.scrollLeft,tabs=[...CATS];if(favs.size)tabs.splice(1,0,['fav','⭐ ปักหมุด']);
+ T.innerHTML=tabs.filter(c=>c[0]==='all'||APPS.some(a=>inCat(a,c[0]))).map(c=>`<button type="button" role="tab" aria-selected="${c[0]===cat}" class="tab ${c[0]===cat?'on':''}" data-c="${c[0]}">${esc(c[1])}<span class="n">${APPS.filter(a=>inCat(a,c[0])).length}</span></button>`).join('');
+ T.scrollLeft=sx;
+ const on=T.querySelector('.tab.on');if(on&&T.scrollWidth>T.clientWidth)T.scrollTo({left:on.offsetLeft-(T.clientWidth-on.offsetWidth)/2,behavior:reduce?'auto':'smooth'});
+ moveTabInd();fitRecent();
+ if(fu){const c=[...G.children].find(c=>c.dataset.u===fu);if(c)c.focus({preventScroll:true})}
+ if(flip){cancelAnimationFrame(fitRaf);fitGrid();flipCards(G,old)}else scheduleFit();
+}
+function flipCards(G,old){
+ const vh=innerHeight;let k=0;
+ [...G.children].forEach(c=>{
+  const n=c.getBoundingClientRect(),o=old.get(c.dataset.u);if(!n.width)return;
+  if(o){const dx=o.left-n.left,dy=o.top-n.top;if(Math.abs(dx)+Math.abs(dy)<2&&Math.abs(o.width-n.width)<2)return;
+   if(Math.min(o.top,n.top)>vh+200)return;                                     // อยู่นอกจอทั้งก่อนและหลัง ไม่ต้องเล่น
+   c.animate([{transformOrigin:'0 0',transform:`translate(${dx}px,${dy}px) scale(${o.width/n.width},${o.height/n.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.9,.25,1)'})}
+  else if(n.top<vh+50)c.animate([{opacity:0,transform:'translateY(22px) scale(.88)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(k++*28,360),easing:'cubic-bezier(.2,1.2,.35,1)',fill:'backwards'});
+ });
 }
 /* ===== v25: จัดการ์ดพอดีกรอบ =====
    ทำไมใช้ JS: จำนวนแอปเปลี่ยนตามหมวดที่เลือก/แอปที่เพิ่มในอนาคต และความสูงจอแต่ละเครื่องไม่เท่ากัน (ซูม 100/125/150%)
    CSS อย่างเดียวจึงเลือกคอลัมน์ที่ "ไม่เหลือช่องโหว่" และยืดให้เต็มความสูงที่เหลือไม่ได้ */
-const FIT={minW:900,minH:560,minRow:100,maxRow:200,minCol:165,ratio:2.4,bottom:44}; // minRow 112: ต่ำกว่านี้ข้อความในการ์ดถูกตัด → ยอมให้เลื่อนจอเล็กน้อยแทน
+const FIT={minW:900,minH:560,minRow:100,maxRow:200,minCol:165,ratio:2.4,bottom:44,tileH:138,maxCw:500}; // minRow 112: ต่ำกว่านี้ข้อความในการ์ดถูกตัด → ยอมให้เลื่อนจอเล็กน้อยแทน
 let fitRaf=0;
 function scheduleFit(){cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fitGrid)}
 function fitGrid(){
  const g=$('#grid');if(!g)return;
  const n=g.children.length;
- if(innerWidth<FIT.minW||innerHeight<FIT.minH||!n){g.classList.remove('fit');['--cols','--cw','--rowh','--gap','--k'].forEach(p=>g.style.removeProperty(p));g.classList.remove('narrow');return}
+ if(innerWidth<FIT.minW||innerHeight<FIT.minH||!n){g.classList.remove('fit','tile');['--cols','--cw','--rowh','--gap','--k'].forEach(p=>g.style.removeProperty(p));g.classList.remove('narrow');return}
  g.classList.add('fit');
  const W=Math.floor(g.getBoundingClientRect().width)-1,gap=W>=1300?16:14; // ปัดลง −1px กันความกว้างทศนิยม (เช่น 86vw) ทำให้การ์ดใบสุดท้ายของแถวตกบรรทัด
  const top=g.getBoundingClientRect().top+scrollY;          // ตำแหน่งจริงในหน้า (ไม่ขึ้นกับการเลื่อน)
  const availH=Math.max(FIT.minRow,innerHeight-top-FIT.bottom);
  let best=null;
  for(let cols=Math.min(6,n);cols>=1;cols--){
-  const rows=Math.ceil(n/cols),cw=Math.floor((W-gap*(cols-1))/cols);
+  const rows=Math.ceil(n/cols),cw=Math.min(FIT.maxCw,Math.floor((W-gap*(cols-1))/cols));   // v48: จำกัดความกว้าง หมวดที่มีแอปน้อยได้การ์ดใหญ่เต็มจอแต่ไม่ยืดเกิน
   if(cw<FIT.minCol&&cols>1)continue;
-  if(cw>Math.min(W*0.5,440)&&n>2)continue;                    // ไม่ให้การ์ดกว้างเกินไป (หมวดที่มีแอปน้อย)
-  const rh=(availH-gap*(rows-1))/rows,rowH=Math.max(FIT.minRow,Math.min(FIT.maxRow,cw/1.3,rh)); // cw/1.3: ไม่ให้การ์ดสูงเกินสัดส่วน
+  if(cols===1&&n>1)continue;
+  const rh=(availH-gap*(rows-1))/rows,rowH=Math.max(FIT.minRow,Math.min(n<=12?250:FIT.maxRow,cw/1.3,rh)); // cw/1.3: ไม่ให้การ์ดสูงเกินสัดส่วน
   const empty=rows*cols-n,used=rows*rowH+gap*(rows-1),over=used-availH;
   // คะแนน (ยิ่งน้อยยิ่งดี): ต้องเลื่อนจอ (หนักสุด ตามระยะที่ล้น) + แถวท้ายไม่เต็ม + สัดส่วนการ์ดห่างจาก ~2.4:1 + พื้นที่ด้านล่างเหลือว่าง
   const score=(over>1?20+over/50:0)+empty/cols*3+Math.abs(cw/rowH-FIT.ratio)*.8+Math.max(0,-over)/availH*2;
@@ -1042,6 +1150,7 @@ function fitGrid(){
  const k=Math.max(.86,Math.min(1.3,Math.min(best.rowH/120,best.cw/290)));
  g.style.setProperty('--cols',best.cols);g.style.setProperty('--cw',best.cw+'px');g.style.setProperty('--rowh',Math.floor(best.rowH)+'px');
  g.style.setProperty('--gap',gap+'px');g.style.setProperty('--k',k.toFixed(3));
+ g.classList.toggle('tile',best.rowH>=FIT.tileH);g.style.setProperty('--t',Math.max(.8,Math.min(1.42,best.rowH/172,best.cw/226)).toFixed(3));   // v48: การ์ดสูงพอ → จัดแบบไทล์
  g.classList.toggle('narrow',best.cw<250); // การ์ดแคบ: ป้ายล็อกเหลือแค่ 🔒 ไม่ทับปุ่มเปิดแอป
  requestAnimationFrame(()=>fitText(g));clearTimeout(fitTT);fitTT=setTimeout(()=>fitText(g),1600); // วัดซ้ำหลังอนิเมชันการ์ดเข้า (transform ทำให้วัดคลาดได้)
 }
@@ -1050,8 +1159,9 @@ let fitTT=0;
    วัดตำแหน่งจริงแล้วลดคำอธิบายเหลือ 1 บรรทัด (และชื่อ 1 บรรทัดถ้ายังไม่พอ) เฉพาะใบที่ล้น */
 function fitText(g){
  const over=c=>{const h=c.querySelector('h3'),p=c.querySelector('p'),b=c.querySelector('.go');if(!h||!p)return false;
-  const H=h.getBoundingClientRect(),P=p.getBoundingClientRect(),C=c.getBoundingClientRect(),B=b?b.getBoundingClientRect():P;
-  return h.scrollHeight>h.clientHeight+1||H.bottom>P.top+1||P.bottom>B.top+1||B.bottom>C.bottom-2};
+  // v48: ใช้ offsetTop (ไม่ขึ้นกับ transform) จึงวัดถูกแม้การ์ดกำลังเคลื่อนที่
+  const bt=e=>e.offsetTop+e.offsetHeight,tile=g.classList.contains('tile'),end=c.clientHeight-(tile?6:2);
+  return h.scrollHeight>h.clientHeight+1||bt(h)>p.offsetTop+1||(tile?bt(p)>end||h.offsetTop<bt(c.querySelector('.ic'))-1:bt(p)>(b?b.offsetTop:end)+1||(b&&bt(b)>end))};
  [...g.children].forEach(c=>{c.classList.remove('tight','tight2');if(!g.classList.contains('fit'))return;
   if(over(c)){c.classList.add('tight');if(over(c))c.classList.add('tight2')}});
 }
@@ -1060,9 +1170,16 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(scheduleFit); 
 function renderRecent(){
  let r=[];try{r=JSON.parse(ls.get('hubRecent')||'[]')}catch(e){r=[]}
  r=(Array.isArray(r)?r:[]).filter(u=>typeof u==='string'&&byU(u)).slice(0,4); // ทิ้งรายการที่ไม่มีแล้ว
- $('#rec').innerHTML=r.length?'<span class="rl">⏱ ใช้ล่าสุด</span>'+r.map(u=>{const a=byU(u);return `<button type="button" class="rc" data-u="${esc(u)}">${esc(a.i)} ${esc(a.n)}</button>`}).join(''):'';
+ $('#rec').innerHTML=r.length?'<span class="rl">⏱ ใช้ล่าสุด</span>'+r.map(u=>{const a=byU(u);return `<button type="button" class="rc" data-u="${esc(u)}">${esc(a.i)} <span class="rn">${esc(a.n)}</span></button>`}).join(''):'';
  $('#rec').hidden=!r.length;
- scheduleFit();
+ fitRecent();scheduleFit();
+}
+/* จอใหญ่: แสดงเฉพาะชิปที่พอดีกับที่ว่างข้างแถบหมวด (ใบที่ถูกตัดครึ่งซ่อนไปเลย) */
+function fitRecent(){
+ const R=$('#rec');if(!R||R.hidden)return;const ch=[...R.children];ch.forEach(c=>c.hidden=false);
+ if(!matchMedia('(min-width:1100px)').matches)return;
+ let w=0,shown=0;const max=R.clientWidth-6;ch.forEach((c,i)=>{w+=c.offsetWidth+(i?8:0);if(w>max)c.hidden=true;else if(i)shown++});
+ if(!shown&&ch[0])ch[0].hidden=true;
 }
 function remember(u){
  let r=[];try{r=JSON.parse(ls.get('hubRecent')||'[]')}catch(e){}
@@ -1096,6 +1213,84 @@ function ripple(card,e){
  const r=card.getBoundingClientRect(),d=document.createElement('span');d.className='rip';
  d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';card.appendChild(d);setTimeout(()=>d.remove(),700);
 }
+/* ===== v48: ค้นหาด่วน =====
+   เป็นหน้าต่างลอย ไม่ใช่ช่องค้นหาถาวร — v19 ตัดช่องค้นหาออกเพื่อให้เห็นการ์ดเต็มจอ จึงไม่กินพื้นที่การ์ด */
+const KEN=[...'1234567890-=qwertyuiop[]asdfghjkl;\'zxcvbnm,./QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>?'];
+const KTH=[...'ๅ/-ภถุึคตจขชๆไำพะัีรนยบลฟหกดเ้่าสวงผปแอิืทมใฝ๐"ฎฑธํ๊ณฯญฐ,ฤฆฏโฌ็๋ษศซ.()ฉฮฺ์?ฒฬฦ'];
+const E2T=new Map(KEN.map((k,i)=>[k,KTH[i]])),T2E=new Map(KTH.map((k,i)=>[k,KEN[i]]).reverse());
+const swapKb=(q,m)=>[...q].map(c=>m.has(c)?m.get(c):c).join('');   // พิมพ์ผิดภาษา: "้กห" ↔ "hd"
+const nz=x=>String(x||'').toLowerCase().normalize('NFC');
+let cmdSel=0,cmdBack=null,cmdMark='';
+function searchApps(q){
+ const run=q=>{const tk=nz(q).split(/\s+/).filter(Boolean);if(!tk.length)return [];
+  return APPS.map((a,i)=>{const n=nz(a.n),d=nz(a.d),o=nz(catName(a.c)+' '+a.u);let sc=0;
+   for(const t of tk){const p=n.indexOf(t);if(p===0)sc+=100;else if(p>0)sc+=/[\s(\-]/.test(n[p-1])?80:60;else if(d.includes(t))sc+=30;else if(o.includes(t))sc+=15;else return null}
+   return {a,sc:sc+(isFav(a)?5:0)-i/100}}).filter(Boolean).sort((x,y)=>y.sc-x.sc).map(x=>x.a)};
+ cmdMark=q;let l=run(q);
+ if(!l.length)for(const m of [E2T,T2E]){const k=swapKb(q,m);if(k!==q){l=run(k);if(l.length){cmdMark=k;break}}}
+ return l;
+}
+function hl(text){   // ไฮไลต์คำที่ตรง — หาในข้อความดิบก่อนแล้วค่อย escape กันตัดกลาง entity
+ const tk=nz(cmdMark).split(/\s+/).filter(Boolean),low=text.toLowerCase();let hit=null;
+ if(low.length===text.length)for(const t of tk){const p=low.indexOf(t);if(p>=0&&(!hit||t.length>hit[1]))hit=[p,t.length]}
+ return hit?esc(text.slice(0,hit[0]))+'<mark>'+esc(text.slice(hit[0],hit[0]+hit[1]))+'</mark>'+esc(text.slice(hit[0]+hit[1])):esc(text);
+}
+function renderCmd(){
+ const q=$('#cmdQ').value.trim();let html='',n=0;
+ const row=a=>`<button type="button" class="ci" role="option" id="ci${n}" data-k="${n++}" data-u="${esc(a.u)}" tabindex="-1" style="--c1:${a.g[0]};--c2:${a.g[1]}"><span class="cic" aria-hidden="true">${esc(a.i)}</span><span class="ct"><b>${hl(a.n)}${a.lock?' 🔒':''}${isFav(a)?' ⭐':''}</b><small>${hl(a.d)}</small></span><span class="ce" aria-hidden="true">เปิด ↵</span></button>`;
+ if(q){const l=searchApps(q);html=l.length?l.map(row).join(''):`<div class="cno">ไม่พบแอปที่ตรงกับ “${esc(q)}”<br>ลองใช้คำสั้นลง เช่น รถ, CCTV, HLW</div>`}
+ else{cmdMark='';let r=[];try{r=JSON.parse(ls.get('hubRecent')||'[]')}catch(e){}
+  const seen=new Set(),uniq=l=>l.filter(a=>a&&!seen.has(a.u)&&seen.add(a.u));
+  const f=uniq(APPS.filter(isFav)),rc=uniq((Array.isArray(r)?r:[]).filter(u=>typeof u==='string').map(u=>byU(u))),rest=uniq(APPS);
+  for(const [t,l] of [['⭐ ปักหมุด',f],['⏱ ใช้ล่าสุด',rc],['แอปทั้งหมด',rest]])if(l.length)html+=`<div class="cg" role="presentation">${t}</div>`+l.map(row).join('')}
+ $('#cmdL').innerHTML=html;$('#cmdL').scrollTop=0;cmdPick(0,false);
+}
+function cmdPick(k,scroll=true){
+ const it=[...$('#cmdL').querySelectorAll('.ci')];if(!it.length){$('#cmdQ').removeAttribute('aria-activedescendant');return}
+ cmdSel=(k+it.length)%it.length;it.forEach((e,i)=>{e.classList.toggle('sel',i===cmdSel);e.setAttribute('aria-selected',String(i===cmdSel))});
+ $('#cmdQ').setAttribute('aria-activedescendant','ci'+cmdSel);if(scroll)it[cmdSel].scrollIntoView({block:'nearest'});
+}
+function openCmd(){if(!$('#cmd').hidden)return;pvHide(true);cmdBack=document.activeElement;$('#cmd').hidden=false;$('#cmdQ').value='';renderCmd();$('#cmdQ').focus()}
+function closeCmd(back=true){if($('#cmd').hidden)return;$('#cmd').hidden=true;if(back&&cmdBack&&cmdBack.isConnected&&cmdBack!==document.body)cmdBack.focus({preventScroll:true});else $('#cmdQ').blur();cmdBack=null}
+function cmdGo(el){if(!el)return;const r=el.querySelector('.cic').getBoundingClientRect(),u=el.dataset.u;closeCmd(false);zoomFrom={x:r.left+r.width/2,y:r.top+r.height/2};openApp(u);zoomFrom=null}
+function initCmd(){
+ $('#findBtn').addEventListener('click',openCmd);$('#cmdX').addEventListener('click',()=>closeCmd());
+ if(matchMedia('(hover:hover)').matches)$('#hs').textContent='พิมพ์ชื่อแอปได้เลย เพื่อค้นหาทันที';
+ $('#cmd').addEventListener('click',e=>{if(e.target===$('#cmd')){closeCmd();return}const c=e.target.closest('.ci');if(c)cmdGo(c)});
+ $('#cmdQ').addEventListener('input',renderCmd);
+ $('#cmdL').addEventListener('pointermove',e=>{const c=e.target.closest('.ci');if(c&&+c.dataset.k!==cmdSel)cmdPick(+c.dataset.k,false)});
+ $('#cmd').addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeCmd()}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cmdPick(cmdSel+(e.key==='ArrowDown'?1:-1))}
+  else if(e.key==='Enter'&&e.target.id!=='cmdX'){e.preventDefault();cmdGo($('#cmdL .ci.sel'))}
+  else if(e.key==='Tab'){e.preventDefault();(e.target.id==='cmdX'?$('#cmdQ'):$('#cmdX')).focus()}   // โฟกัสไม่หลุดไปหน้าด้านหลัง
+ });
+}
+/* เรียกจาก keydown หลักหลังเข้า Hub แล้ว */
+function hubKeys(e){
+ if(viewing||!$('#cmd').hidden||!$('#adm').hidden||!$('#aed').hidden||!$('#acf').hidden||e.defaultPrevented||e.isComposing)return;
+ if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.code==='KeyK'){e.preventDefault();openCmd();return}
+ if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||''))return;
+ const card=e.target.closest&&e.target.closest('#grid .card');
+ if(card&&e.key==='Enter'&&e.shiftKey){e.preventDefault();const r=card.getBoundingClientRect();togglePin(card.dataset.u,r.right-22,r.top+22);return}
+ if(/^Arrow/.test(e.key)){
+  const all=[...$('#grid').children];if(!all.length)return;
+  if(!card){if(e.key==='ArrowDown'&&(e.target===document.body||e.target.closest('#nav'))&&innerWidth>=900){e.preventDefault();all[0].focus()}return}
+  e.preventDefault();const c=card.getBoundingClientRect(),cx=c.left+c.width/2,cy=c.top+c.height/2,h=e.key==='ArrowLeft'||e.key==='ArrowRight',d=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1;
+  if(h){const n=all[all.indexOf(card)+d];if(n)n.focus();return}
+  let best=null,bs=1e9;all.forEach(x=>{const q=x.getBoundingClientRect(),dy=(q.top+q.height/2-cy)*d,dx=Math.abs(q.left+q.width/2-cx);if(dy>8&&dy*3+dx<bs){bs=dy*3+dx;best=x}});
+  if(best)best.focus();else if(d<0){const t=$('#tabs .tab.on');if(t)t.focus()}
+  return}
+ if(e.key==='/'){e.preventDefault();openCmd();return}
+ if([...e.key].length===1&&e.key!==' ')openCmd();   // ย้ายโฟกัสระหว่าง keydown → ตัวอักษรที่พิมพ์ลงในช่องค้นหาเอง
+}
+/* แสงกวาดการ์ดเฉียงทุก ~14 วินาที เฉพาะตอนหน้า Hub เปิดดูอยู่และไม่มีอะไรบัง */
+function sweepCards(){
+ if(reduce||!entered||document.hidden||viewing||!$('#cmd').hidden||!$('#adm').hidden||landMode)return;
+ const cs=[...$('#grid').children];cs.forEach(c=>{const r=c.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;c.style.setProperty('--sw',Math.round((r.left+r.top)*.55)+'ms');c.classList.add('sweep')});
+ setTimeout(()=>cs.forEach(c=>c.classList.remove('sweep')),3200);
+}
 /* ===== v32: พรีวิวแอปเมื่อวางเมาส์ =====
    ทำไม: ช่วยให้เห็นหน้าตาแอปก่อนกดเปิด โดยไม่ต้องสลับแท็บไปมา
    - ใช้ iframe ของแอปจริง (ข้อมูลสด) ขนาด 1280×800 แล้วย่อด้วย transform → เห็นหน้าจอแบบคอมพิวเตอร์ทั้งหน้า
@@ -1106,7 +1301,7 @@ function ripple(card,e){
 const PV={delay:450,hide:140,max:3,w:380,canHover:matchMedia('(hover:hover) and (pointer:fine)')};
 let pvOn=true,pvT=0,pvHT=0,pvCur=null,pvSrc=null,pvIdleT=0;
 const pvCache=new Map();   // url → iframe
-function pvAllowed(){return pvOn&&PV.canHover.matches&&innerWidth>=900&&!viewing&&$('#adm').hidden&&!document.body.classList.contains('boot')}
+function pvAllowed(){return pvOn&&PV.canHover.matches&&innerWidth>=900&&!viewing&&$('#adm').hidden&&$('#cmd').hidden&&!document.body.classList.contains('boot')}
 function pvFrame(url){
  let f=pvCache.get(url);
  if(f){pvCache.delete(url);pvCache.set(url,f);return f}   // ย้ายไปท้าย = ใช้ล่าสุด
@@ -1168,8 +1363,8 @@ function pvSet(on,save){
 /* ไฮไลต์การ์ดตามหมวดเมื่อวางเมาส์บนแท็บ (เฉพาะหน้า "ทั้งหมด") */
 function peek(c){
  const g=$('#grid');
- if(!c||c==='all'||cat!=='all'){g.classList.remove('peek');g.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));return}
- g.querySelectorAll('.card').forEach(x=>x.classList.toggle('hit',x.dataset.c===c));g.classList.add('peek');
+ if(!c||c==='all'||cat!=='all'||!$('#grid').children.length){g.classList.remove('peek');g.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));return}
+ g.querySelectorAll('.card').forEach(x=>x.classList.toggle('hit',c==='fav'?x.classList.contains('pinned'):x.dataset.c===c));g.classList.add('peek');
 }
 function setupPreview(){
  pvSet(ls.get('hubPreview')!=='0',false);
@@ -1276,7 +1471,7 @@ function moveTabInd(){
   place(x,y,w,h);tabPrev={x,w}};
  if(on.offsetWidth)go();else requestAnimationFrame(go);   // ตอนแรกหน้ายังวางไม่เสร็จ → รอเฟรมถัดไป
 }
-addEventListener('resize',()=>{tabPrev=null;moveTabInd()});
+addEventListener('resize',()=>{tabPrev=null;moveTabInd();fitRecent()});
 /* พื้นหลังเครือข่าย Hub (โหนดสีลอย เชื่อมเส้น และเชื่อมหาเมาส์/นิ้ว) */
 function initBg(){
  const cv=$('#bgc'),x=cv.getContext&&cv.getContext('2d'),sp=$('#splash'),vw=$('#viewer');if(!x)return;
@@ -1461,7 +1656,7 @@ function idleCheck(){if(idleOk()&&Date.now()-lastAct>=idleMin*60000)idleStart()}
 function idleStart(){
  const sp=$('#splash');
  try{
-  idle=true;entered=false;idleAt=Date.now();idleXY=null;pvHide(true);
+  idle=true;entered=false;idleAt=Date.now();idleXY=null;pvHide(true);closeCmd(false);
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();   // กันปุ่ม Enter ที่ใช้ปลุก ไปกดการ์ดที่โฟกัสค้างอยู่
   sp.hidden=false;sp.style.display='none';sp.classList.remove('hide');sp.classList.add('idle');sp.removeAttribute('aria-hidden');
   sp.setAttribute('aria-label','พักหน้าจอ แตะเพื่อกลับเข้าใช้งาน');void sp.offsetWidth;sp.style.display='';   // ปิด-เปิด display = เล่นอนิเมชัน CSS ใหม่ทั้งชุด
@@ -1565,13 +1760,15 @@ function setupIcons(){makeIcons({sym:'logo',name:'SBK Center Hub',short:'Center 
 function handleEvents(){
  $('#theme').addEventListener('click',toggleTheme);
  setupPreview();
- $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){ripple(c,e);c.classList.remove('press');void c.offsetWidth;c.classList.add('press');const r=c.getBoundingClientRect();zoomFrom={x:r.left+r.width/2,y:r.top+r.height/2};openApp(c.dataset.u);zoomFrom=null}});
+ $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&e.target.closest('.pin')){const r=e.target.closest('.pin').getBoundingClientRect();togglePin(c.dataset.u,r.left+r.width/2,r.top+r.height/2);return}if(c){ripple(c,e);c.classList.remove('press');void c.offsetWidth;c.classList.add('press');const r=c.getBoundingClientRect();zoomFrom={x:r.left+r.width/2,y:r.top+r.height/2};openApp(c.dataset.u);zoomFrom=null}});
  $('#rec').addEventListener('click',e=>{const c=e.target.closest('.rc');if(c){const r=c.getBoundingClientRect();zoomFrom={x:r.left+r.width/2,y:r.top+r.height/2};openApp(c.dataset.u);zoomFrom=null}});
  /* เอียงการ์ดตามเมาส์ (เฉพาะคอมพิวเตอร์) */
  $('#grid').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||reduce)return;const c=e.target.closest('.card');if(!c)return;
   const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');c.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5))*10+'deg')});
  $('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
- $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){cat=t.dataset.c;render()}});
+ $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t&&t.dataset.c!==cat){cat=t.dataset.c;
+  const y=$('#grid').getBoundingClientRect().top+scrollY-$('#tabs').offsetHeight-$('header').offsetHeight;if(scrollY>y)scrollTo(0,Math.max(0,y));   // มือถือ: เลื่อนอยู่กลางรายการ เปลี่ยนหมวดแล้วเริ่มที่การ์ดใบแรก
+  render()}});
  $('#resetF').addEventListener('click',showAll);
  $('#mode').addEventListener('click',()=>{embed=!embed;modeLabel();
   if(!ls.set('hubEmbed',embed?'1':'0'))toast('เปลี่ยนแล้ว แต่บันทึกค่าไว้ในเครื่องไม่ได้ (จะกลับค่าเดิมเมื่อเปิดใหม่)','err');
@@ -1583,11 +1780,14 @@ function handleEvents(){
  addEventListener('keydown',e=>{
   if(!entered){if(!['Shift','Control','Alt','Meta'].includes(e.key))enter();return}
   if(e.key==='Escape'&&viewing)closeViewer();
+  else hubKeys(e);
  });
  addEventListener('online',()=>{$('#net').classList.remove('show');toast('เชื่อมต่ออินเทอร์เน็ตแล้ว','ok');if(viewing&&loadState==='error')reloadFrame()});
  addEventListener('offline',()=>{$('#net').classList.add('show');toast('ขาดการเชื่อมต่ออินเทอร์เน็ต','err')});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){startClock();greet()}});
  const hd=$('header');let hdT=false;
+ if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight-1+'px')).observe(hd);   // แถบหมวดมือถือติดใต้หัวเว็บพอดีแม้หัวเว็บยุบ
+ setInterval(sweepCards,14000);
  addEventListener('scroll',()=>{if(hdT)return;hdT=true;requestAnimationFrame(()=>{hdT=false;const y=scrollY;
   if(y>80&&!hd.classList.contains('sm'))hd.classList.add('sm');else if(y<10&&hd.classList.contains('sm'))hd.classList.remove('sm')})},{passive:true});
 }
@@ -1832,14 +2032,15 @@ function initAdmin(){
 
 /* ===== 10. เริ่มต้น ===== */
 function init(){
+ try{history.scrollRestoration='manual'}catch(e){}   // หน้าเปิดระบบเล่นใหม่ทุกครั้ง จึงเริ่มบนสุดเสมอ ไม่ค้างตำแหน่งเลื่อนเดิม
  /* v37: แยก try ทีละขั้น — ขั้นใดผิดพลาด (เช่น พื้นที่เก็บข้อมูลเต็ม/ข้อมูลเสีย) ขั้นอื่นยังทำงานต่อ และหน้าเปิดระบบต้องเข้า Hub ได้เสมอ */
  const step=(name,fn)=>{try{return fn()}catch(e){console.error('[init] '+name,e);return undefined}};
  step('mode',()=>{embed=ls.get('hubEmbed')==='1';modeLabel()});
  step('theme',initTheme);step('clock',startClock);
  step('loadLocal',loadLocal);booted=true;  // ใช้รายการที่ปรับแต่งไว้ในเครื่องนี้ (ถ้ามี) ไม่งั้นใช้ค่าเริ่มต้น
- step('icons',setupIcons);step('render',render);step('recent',renderRecent);step('events',handleEvents);step('admin',initAdmin);step('idle',initIdle);step('src',updateSrcInfo);
+ step('favs',loadFavs);step('icons',setupIcons);step('render',render);step('recent',renderRecent);step('events',handleEvents);step('admin',initAdmin);step('cmd',initCmd);step('idle',initIdle);step('src',updateSrcInfo);
  // แก้ไขจากอีกแท็บ/หน้าต่างของเครื่องเดียวกัน → อัปเดตตาม (ถ้ากำลังเปิดเมนูแอดมินอยู่ แจ้งเตือนแทนการแทนที่งานที่กำลังแก้)
- addEventListener('storage',e=>{if(e.key!==LS_APPS)return;
+ addEventListener('storage',e=>{if(e.key==='hubFav'){loadFavs();render();return}if(e.key!==LS_APPS)return;
   try{
    if(admOpen()){note('warn','<b>⚠️ มีการบันทึกรายการจากอีกแท็บ</b>ถ้ากด 💾 ตอนนี้ จะบันทึกทับรายการจากแท็บนั้น — กด ↶ ยกเลิกการแก้ไข เพื่อดูรายการล่าสุด');if(!dirty){loadLocal()||clearLocal();draft=clone(ALL_APPS);renderAdmin()}return}
    if(!loadLocal())clearLocal();
